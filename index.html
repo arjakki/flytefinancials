@@ -264,12 +264,27 @@ nav .nh i{width:8px;height:8px;border-radius:50%;display:block}
 nav .nf .nh i{background:#8b5cf6;box-shadow:0 0 8px #8b5cf6}nav .ns .nh i{background:#22d3ee;box-shadow:0 0 8px #22d3ee}
 nav .nf a:not(.nh):hover{color:#c9b8ff}nav .ns a:not(.nh):hover{color:#67e8f9}
 @media(max-width:700px){nav .ng{padding:0 12px;gap:14px}nav .ng:first-child{padding-left:0}}
-@media(max-width:700px){nav .links{flex-direction:column;align-items:stretch;overflow:visible;-webkit-mask:none;mask:none;padding-bottom:4px}nav .ng{padding:0!important;border:0!important;overflow-x:auto;scrollbar-width:none;width:100%;gap:14px}nav .ng::-webkit-scrollbar{display:none}nav .ng a{padding:7px 0!important;font-size:13.5px!important}nav .ng+.ng{border-top:1px solid #ffffff14!important}}
 .sys .leg .tag{color:#04222b!important;font-weight:700}
+
+nav .links{overflow:visible!important;-webkit-mask:none!important;mask:none!important;gap:6px!important;margin-left:auto}
+nav .dd{position:relative}
+nav .nh{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid transparent;color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:9px 14px;border-radius:999px;cursor:pointer}
+nav .nh svg{transition:transform .2s;opacity:.8}
+nav .dd.open .nh svg{transform:rotate(180deg)}
+nav .nf .nh:hover,nav .nf.open .nh{background:#8b5cf622;border-color:#8b5cf666}
+nav .ns .nh:hover,nav .ns.open .nh{background:#22d3ee1c;border-color:#22d3ee66}
+nav .menu{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;background:#0f0d16f7;backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:14px;padding:8px;box-shadow:0 18px 40px #0009;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
+nav .nf .menu{border-top:2px solid #8b5cf6}nav .ns .menu{border-top:2px solid #22d3ee}
+nav .dd.open .menu{opacity:1;visibility:visible;transform:none}
+@media(hover:hover){nav .dd:hover .menu{opacity:1;visibility:visible;transform:none}nav .dd:hover .nh svg{transform:rotate(180deg)}}
+nav .menu a{padding:10px 12px!important;border-radius:9px;font-size:14.5px!important;color:#dcd6ea!important}
+nav .nf .menu a:hover{background:#8b5cf622;color:#fff!important}nav .ns .menu a:hover{background:#22d3ee1a;color:#fff!important}
+nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px 8px;color:#9a91b3}
+@media(max-width:700px){nav .w{flex-wrap:nowrap!important;padding-top:0!important;height:60px!important}nav .links{width:auto!important;margin-left:auto!important}nav .nh{padding:8px 10px;font-size:13.5px;gap:6px}nav .dd{position:static}nav .menu{left:12px;right:12px;top:58px;min-width:0}nav .brand .wf{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><span class="ng nf"><a class="nh" href="#fundamentals"><i></i>Fundamentals</a><a href="#research">Research</a><a href="#holdings">Holdings</a><a href="#coverage">Buy list</a></span><span class="ng ns"><a class="nh" href="#systematic-desk"><i></i>Systematic</a><a href="#systematic">Study</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a></span></div></div></nav>
+<nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><div class="dd nf"><button class="nh" type="button" aria-expanded="false"><i></i>Fundamentals<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division I</span><a href="#fundamentals">Overview</a><a href="#process">Process</a><a href="#research">Goldman Sachs case study</a><a href="#holdings">Holdings</a><a href="#coverage">Buy list</a></div></div><div class="dd ns"><button class="nh" type="button" aria-expanded="false"><i></i>Systematic<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division II</span><a href="#systematic-desk">Overview</a><a href="#systematic">The study</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a><a href="#method">Tools and method</a></div></div></div></div></nav>
 <header class="hero" id="top"><div class="w">
   <p class="kick">Avan's personal research brand · UT Austin economics · December 2026</p>
   <div class="lockup"><img src="wolf.webp" alt="FLYTE Financials wolf logo"><div><span class="wm">FLYTE</span><span class="wf">Financials</span></div></div>
@@ -643,5 +658,5 @@ $('qa').innerHTML=[
 ].map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join('');
 }
 </script>
-</body>
+<script>(function(){var dds=document.querySelectorAll('nav .dd');dds.forEach(function(d){var b=d.querySelector('.nh');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open');x.querySelector('.nh').setAttribute('aria-expanded','false')});if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});d.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');b.setAttribute('aria-expanded','false')})})});document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(x){x.classList.remove('open')})})})();</script></body>
 </html>

@@ -233,15 +233,48 @@ h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 .now h2{color:#d8b4fe}
 .me b{color:#b9a3ff}
 .fbar i{background:var(--or)!important;opacity:.28!important}.fbar.hot i{opacity:.85!important}.fbar span{color:var(--ink)!important}
+
+/* divisions */
+.sys{--deep:#050d14;--deep2:#0b2a3a;--or:#22d3ee;--ori:light-dark(#0e7490,#67e8f9);--al:light-dark(#f0f8fb,#0a1218)}
+.fund,.sys{position:relative}
+.fund::before,.sys::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;z-index:2}
+.fund::before{background:linear-gradient(#8b5cf6,#8b5cf655)}.sys::before{background:linear-gradient(#22d3ee,#22d3ee55)}
+.divlock{display:flex;align-items:center;gap:clamp(12px,2.4vw,20px);margin:6px 0 18px}
+.divlock img{width:clamp(56px,9vw,84px);height:auto;border-radius:12px;flex:none}
+.divlock .wm{display:block;font-size:clamp(15px,2vw,19px);letter-spacing:.3em;line-height:1;margin-bottom:6px}
+.divlock h2{margin:0!important;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,7vw,76px)!important;line-height:.95!important}
+.fund .divlock h2{color:#c9b8ff}.sys .divlock h2{color:#67e8f9}
+.sys .divlock img{box-shadow:0 0 0 2px #22d3ee88}.fund .divlock img{box-shadow:0 0 0 2px #8b5cf688}
+.fund .banner .dl{color:#b9a3ff}.sys .banner .dl{color:#67e8f9}
+.sys .banner{background:radial-gradient(90% 120% at 100% 0%,#0b2a3a,#050d14)}
+.sys .now{background:#050d14}.sys .now h2{color:#67e8f9}
+.desk.sd{background:linear-gradient(160deg,#0b2a3a,#050d14);border-color:#22d3ee55}
+.desk.fd{border-color:#8b5cf677}
+.desk.sd .dl,.desk.sd .go{color:#67e8f9}
+.divend{background:#07060b;border-top:1px solid #8b5cf644;padding:18px 0}
+.divend .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.divend span{color:#b9a3ff;font-family:Cinzel,Georgia,serif;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.divend a{color:#67e8f9;text-decoration:none;font-weight:600}
+nav .links{gap:0;align-items:center}
+nav .ng{display:flex;align-items:center;gap:16px;padding:0 16px;flex:none}
+nav .ng+.ng{border-left:1px solid #ffffff22}
+nav .ng:last-child{padding-right:0}
+nav .nh{font-weight:700!important;color:#fff!important;display:flex;align-items:center;gap:7px}
+nav .nh i{width:8px;height:8px;border-radius:50%;display:block}
+nav .nf .nh i{background:#8b5cf6;box-shadow:0 0 8px #8b5cf6}nav .ns .nh i{background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+nav .nf a:not(.nh):hover{color:#c9b8ff}nav .ns a:not(.nh):hover{color:#67e8f9}
+@media(max-width:700px){nav .ng{padding:0 12px;gap:14px}nav .ng:first-child{padding-left:0}}
+@media(max-width:700px){nav .links{flex-direction:column;align-items:stretch;overflow:visible;-webkit-mask:none;mask:none;padding-bottom:4px}nav .ng{padding:0!important;border:0!important;overflow-x:auto;scrollbar-width:none;width:100%;gap:14px}nav .ng::-webkit-scrollbar{display:none}nav .ng a{padding:7px 0!important;font-size:13.5px!important}nav .ng+.ng{border-top:1px solid #ffffff14!important}}
+.sys .leg .tag{color:#04222b!important;font-weight:700}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><a href="#fundamentals">Fundamentals</a><a href="#research">Research</a><a href="#holdings">Holdings</a><a href="#systematic-desk">Systematic</a><a href="#systematic">Study</a><a href="#coverage">Buy list</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a></div></div></nav>
+<nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><span class="ng nf"><a class="nh" href="#fundamentals"><i></i>Fundamentals</a><a href="#research">Research</a><a href="#holdings">Holdings</a><a href="#coverage">Buy list</a></span><span class="ng ns"><a class="nh" href="#systematic-desk"><i></i>Systematic</a><a href="#systematic">Study</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a></span></div></div></nav>
 <header class="hero" id="top"><div class="w">
   <p class="kick">Avan's personal research brand · UT Austin economics · December 2026</p>
   <div class="lockup"><img src="wolf.webp" alt="FLYTE Financials wolf logo"><div><span class="wm">FLYTE</span><span class="wf">Financials</span></div></div>
-  <h1>Two research tracks, one rule: <em>test it before you trust it.</em></h1>
-  <p class="lead">Flyte is where I publish my investing research. One track picks long-term holdings on fundamentals and fact-checks claims against SEC filings. The other runs a systematic program where ideas have to survive a holdout before any money goes in. Both show what failed, not just what worked.</p>
+  <h1>Two divisions, one rule: <em>test it before you trust it.</em></h1>
+  <p class="lead">Flyte is where I publish my investing research. One division picks long-term holdings on fundamentals and fact-checks claims against SEC filings. The other runs a systematic program where ideas have to survive a holdout before any money goes in. Both show what failed, not just what worked.</p>
   <div class="me">
     <div><b>Who I am</b><p>Avan Jakkireddy, Economics (B.S.) at UT Austin, class of 2029, on the BEOP track toward the McCombs finance minors.</p></div>
     <div><b>What I'm looking for</b><p>A Summer 2027 internship in investment research, asset management or trading.</p></div>
@@ -250,14 +283,14 @@ h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
   <p class="note">A personal research portfolio, not a fund or a firm. No outside money is managed here.</p>
   <div class="desks">
     <a class="desk fd" href="#fundamentals">
-      <span class="dl">Track one</span>
+      <span class="dl">Division I</span>
       <b>Flyte Fundamentals</b>
       <span class="dd">Equity research, valuation and long-term holdings</span>
       <div class="dk"><div><strong>7</strong>holdings with a written thesis</div><div><strong>7</strong>buy-list names researched</div></div>
       <span class="go">Read the research →</span>
     </a>
     <a class="desk sd" href="#systematic-desk">
-      <span class="dl">Track two</span>
+      <span class="dl">Division II</span>
       <b>Flyte Systematic</b>
       <span class="dd">Quant strategy research, backtests and paper trading</span>
       <div class="dk"><div><strong>1,386</strong>configurations backtested</div><div><strong>4</strong>strategies survived; 1 clears all six rules</div></div>
@@ -268,8 +301,8 @@ h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 </div></header>
 <div class="fund">
 <header class="banner" id="fundamentals"><div class="w">
-  <p class="dl">FLYTE Financials · Track one</p>
-  <h2>Flyte Fundamentals</h2>
+  <p class="dl">Division I · Part of Flyte Financials</p>
+  <div class="divlock"><img src="wolf.webp" alt=""><div><span class="wm">FLYTE</span><h2>Fundamentals</h2></div></div>
   <p>Long-term conviction built on filings, not headlines. Every holding has a thesis, the numbers behind it, the next catalyst and the key risk.</p>
 </div></header>
 <section id="process"><div class="w">
@@ -337,11 +370,12 @@ h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
   <div class="bl" id="buys"></div>
   <div class="cov" style="margin-top:28px"><div><b>Also followed through earnings</b><p style="margin:0 0 10px;font-size:14px;color:var(--mut)">Banks, software and energy</p><div class="chips"><span>JPM</span><span>MS</span><span>ORCL</span><span>NOW</span><span>XLE</span><span>CVX</span></div></div></div>
 </div></section>
+<div class="divend"><div class="w"><span>End of Flyte Fundamentals</span><a href="#systematic-desk">Next division: Flyte Systematic ↓</a></div></div>
 </div>
 <div class="sys">
 <header class="banner" id="systematic-desk"><div class="w">
-  <p class="dl">FLYTE Financials · Track two</p>
-  <h2>Flyte Systematic</h2>
+  <p class="dl">Division II · Part of Flyte Financials</p>
+  <div class="divlock"><img src="wolf.webp" alt=""><div><span class="wm">FLYTE</span><h2>Systematic</h2></div></div>
   <p>Rules-based strategy research. Ideas are built on 2008–2022 data, judged once on the 2023+ holdout, and charged costs on every trade. Most get killed on paper.</p>
 </div></header>
 <section id="systematic" class="al"><div class="w grid2">

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flyte Financials | Avan</title>
+<meta name="description" content="Flyte Financials: Avan Jakkireddy's personal investing research portfolio. Fundamental stock research plus systematic strategies tested on held-out data. A personal project, not a fund or firm.">
+<meta property="og:title" content="Flyte Financials | Avan">
+<meta property="og:image" content="thumb.png">
+<meta name="theme-color" content="#07060b">
+<link rel="icon" href="wolf.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1110);--al:light-dark(#eef0ee,#111816);--deep:#0b2a22;--deep2:#0f3329;--ink:light-dark(#0b0b0c,#f1f2f3);--mut:light-dark(#53575e,#a2a7ae);--line:light-dark(#d9dbde,#2a2c30);--card:light-dark(#f3f4f5,#1a1b1e);--or:#ff4f00;--ori:light-dark(#c73d00,#ff7a3d);--up:light-dark(#0f7a47,#6fdc9f);--dn:light-dark(#c2362b,#ff8a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:var(--ori)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em}
+h1 em,h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 16px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.06;margin:0 0 12px}
+h3{font-size:20px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+nav{position:sticky;top:0;z-index:5;background:#0b1a24;color:#fff;border-bottom:1px solid #ffffff1f}
+nav .w{display:flex;gap:20px;align-items:center;height:56px}
+nav .brand{flex:none;font-weight:700;font-size:17px;letter-spacing:-.01em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav .brand i{width:10px;height:10px;background:var(--or);border-radius:2px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:#c9d6d1;text-decoration:none;font-weight:500;font-size:14px;flex:none;padding:14px 0}
+nav .links a:hover{color:#fff}
+@media(max-width:700px){nav .w{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}nav .links{margin-left:0;width:100%;gap:16px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}nav .links a{padding:8px 0 10px}}
+.hero{background:radial-gradient(120% 90% at 100% 0%,var(--deep2),var(--deep));color:#f3f6f4;padding:clamp(40px,7vw,88px) 0 clamp(36px,6vw,72px)}
+.hero .kick{color:#ff8a52}
+.hero h1{font-size:clamp(40px,6.4vw,68px);max-width:16ch}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#bccbc5;max-width:60ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:28px 0 0;border-top:1px solid #ffffff26}
+.readout>div{padding:18px 16px 18px 0;border-bottom:1px solid #ffffff26}
+.readout>div:nth-child(odd){border-right:1px solid #ffffff26}
+.readout>div:nth-child(even){padding-left:16px}
+.big{font-size:clamp(34px,4.6vw,50px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lab{font-size:14px;color:var(--mut);margin-top:6px}
+.hero .lab{color:#a9bab3}
+.kill{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:clamp(18px,3vw,28px)}
+.kill h3{font-size:15px;font-weight:600;color:#c9d6d1;margin:0 0 16px;letter-spacing:0}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:4px 12px;align-items:end;margin-bottom:14px}
+.krow span{font-size:14px;color:#c9d6d1}
+.krow b{grid-row:span 2;font-size:24px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.krow .t{height:10px;border-radius:3px;background:#ffffff14;position:relative;overflow:hidden}
+.krow .f{position:absolute;inset:0 auto 0 0;background:#e8efe9;border-radius:3px}
+.krow.hot .f{background:var(--or)}.krow.hot b,.krow.hot span{color:#ff8a52}
+.krow.lo .f{background:#ff8a7f;opacity:.55}.krow.lo b{color:#ff8a7f}
+section{padding:clamp(44px,7vw,80px) 0;border-top:1px solid var(--line)}
+section.al{background:var(--al)}
+.sub{color:var(--mut);font-size:17px;max-width:70ch;margin:0 0 26px}
+.kick{font-size:14px;font-weight:600;color:var(--ori);margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{background:var(--card);border-radius:12px;padding:20px}
+section.al .step,section.al .leg,section.al .cov div{background:var(--bg)}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);margin-top:10px}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+.case ul{padding-left:20px;margin:8px 0}
+.verdict{border-left:4px solid var(--dn);background:var(--card);padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.verdict.a{border-color:var(--or)}.verdict.g{border-color:var(--up)}
+section.al .verdict{background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-size:13px;font-weight:600}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--card);border-radius:4px;position:relative;overflow:hidden}
+section.al .bar .t{background:var(--bg)}
+.bar .f{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar .v{font-weight:600;text-align:right}
+.src{font-size:13px;color:var(--mut);margin-top:12px}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cov div{background:var(--card);border-radius:12px;padding:20px}
+.cov>div>b{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-weight:600;font-size:13px;padding:3px 9px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:11px 14px;background:var(--bg);border-radius:6px;font-size:15px}
+.rules b{font-size:18px;color:var(--ori)}
+.funnel{display:grid;gap:9px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:center}
+.fbar{height:34px;border-radius:3px;background:var(--bg);position:relative;overflow:hidden}
+.fbar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.fbar.hot i{background:var(--or)}
+.fbar span{position:relative;display:block;padding:6px 10px;font-size:14px;font-weight:500;color:var(--ink)}
+.frow .n{font-size:22px;font-weight:600;text-align:right}
+.legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:24px}
+.leg{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.leg .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:3px;background:var(--or);color:#0b0b0c}
+.leg dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0;font-size:14px}
+.leg dt{color:var(--mut)}.leg dd{margin:0;font-variant-numeric:tabular-nums}
+.chartbox{position:relative;margin-top:8px}
+svg text{font:12px Geist,sans-serif;fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap;display:none}
+.dead{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 36px;margin-top:16px}
+.dead div{padding:13px 0;border-bottom:1px solid var(--line)}
+.dead b{display:block;font-size:16px}
+.dead span{color:var(--mut);font-size:15px}
+.now{background:var(--deep);color:#f3f6f4}
+.now .sub,.now .lab{color:#a9bab3}.now .readout{border-color:#ffffff26}
+.now h2{color:var(--or)}
+footer{padding:32px 0 56px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p{max-width:95ch}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:92px minmax(0,1fr) 52px}}
+
+.fund{--deep:#0d1f3c;--deep2:#15305a;--or:#4c86ff;--ori:light-dark(#1f56d6,#8fb0ff);--al:light-dark(#eef2f8,#0f141d)}
+.sys{--deep:#0b2a22;--deep2:#0f3329;--or:#ff4f00;--ori:light-dark(#c73d00,#ff7a3d)}
+.hero{background:radial-gradient(90% 80% at 100% 0%,#15305a 0%,transparent 60%),radial-gradient(90% 90% at 0% 100%,#0f3329 0%,transparent 60%),#0b1a24}
+.hero h1{max-width:20ch}
+.hero h1 em{color:#d9e3ea}
+.desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:760px){.desks{grid-template-columns:1fr}}
+.desk{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:16px;text-decoration:none;color:#f3f6f4;border:1px solid #ffffff24;transition:transform .2s}
+.desk:hover{transform:translateY(-2px)}
+.desk.fd{background:linear-gradient(160deg,#1a3a6b,#0d1f3c)}
+.desk.sd{background:linear-gradient(160deg,#145040,#0b2a22)}
+.desk b{font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.02em}
+.dl{font-size:13px;font-weight:600;color:#a9bab3}
+.desk.fd .dl,.desk.fd .go{color:#8fb0ff}.desk.sd .dl,.desk.sd .go{color:#ff8a52}
+.dd{color:#c9d6d1;font-size:15px}
+.dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px;padding-top:14px;border-top:1px solid #ffffff24;font-size:13px;color:#a9bab3}
+.dk strong{display:block;font-size:30px;font-weight:600;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.go{font-weight:600;font-size:14px;margin-top:auto}
+.note{font-size:13px;color:#8fa29b;margin:18px 0 0}
+.banner{background:radial-gradient(100% 120% at 100% 0%,var(--deep2),var(--deep));color:#f3f6f4;padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.banner .dl{color:var(--ori);font-size:14px}
+.sys .banner .dl{color:#ff8a52}.fund .banner .dl{color:#8fb0ff}
+.banner h2{font-size:clamp(40px,6.4vw,68px);line-height:1.02;margin:0 0 14px}
+.banner p{color:#bccbc5;font-size:18px;max-width:62ch}
+.banner .kill{margin-top:28px;max-width:720px}
+@media(max-width:700px){nav .brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.desk{transition:none}}
+
+.bl{display:grid;gap:18px}
+.bc{background:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px);border:1px solid var(--line)}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:4px}
+.bh b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.bh span{color:var(--mut);font-size:15px}
+.bh .th{margin-left:auto;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--al);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.kp div{background:var(--al);border-radius:10px;padding:10px 12px}
+.kp strong{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.kp small{font-size:12.5px;color:var(--mut)}
+@media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc .thesis{font-size:16.5px;margin:0 0 12px;max-width:none}
+.bc h4{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+.bc ul{margin:0;padding-left:18px;font-size:15px}
+.bc li{margin-bottom:3px}
+.bb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+@media(max-width:700px){.bb{grid-template-columns:1fr}}
+.bb>div{border-radius:10px;padding:12px 14px;background:var(--al)}
+.bb .bull{border-left:4px solid var(--up)}.bb .bear{border-left:4px solid var(--dn)}
+.bb h4{margin-top:0}
+.trig{margin-top:14px;border-radius:10px;padding:14px 16px;background:var(--deep);color:#f3f6f4}
+.trig h4{color:#8fb0ff;margin:0 0 4px}
+.trig p{margin:0;max-width:none;font-size:15.5px}
+.bc .src a{color:var(--mut)}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn,.btn2{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn{background:#ff4f00;color:#0b0b0c}.btn:hover{background:#ff6a26}
+.btn2{border:1px solid #ffffff40;color:#f3f6f4}.btn2:hover{background:#ffffff14}
+.btn:focus-visible,.btn2:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26}
+.me div{padding:16px 18px 16px 0}
+.me div+div{padding-left:18px;border-left:1px solid #ffffff26}
+.me b{display:block;font-size:13px;font-weight:600;color:#ff8a52;margin-bottom:4px}
+.me p{margin:0;color:#e3ebe7;font-size:15.5px}
+@media(max-width:760px){.me{grid-template-columns:1fr}.me div+div{padding-left:0;border-left:0;border-top:1px solid #ffffff26}}
+.hero .note{font-size:14px;color:#c9d6d1;margin:12px 0 0}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 28px}
+.lv div{background:var(--card);border-radius:12px;padding:16px}
+.lv strong{display:block;font-size:clamp(24px,3vw,32px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.lv small{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa{display:grid;gap:14px;margin-top:10px}
+.qa div{background:var(--bg);border-radius:12px;padding:18px 20px;border:1px solid var(--line)}
+.qa b{display:block;font-size:17px;margin-bottom:6px}
+.qa p{margin:0;font-size:15.5px;max-width:none}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 30px}
+@media(max-width:760px){.vv{grid-template-columns:1fr}}
+.vv div{background:var(--bg);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.vv h4{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.vv p{margin:0;font-size:15.5px}
+.vv .mine{border-left:4px solid var(--or)}
+.leg .wy{margin:0;font-size:14px;color:var(--mut)}.leg .wy b{color:var(--ink)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
+
+:root{--bg:light-dark(#ffffff,#0b0a10);--al:light-dark(#f3f1f8,#110f18);--card:light-dark(#f4f2f9,#17141f);--line:light-dark(#dedae8,#2a2636);--deep:#140c28;--deep2:#2a1650;--or:#8b5cf6;--ori:light-dark(#6d3fe0,#b9a3ff)}
+.fund{--deep:#140c28;--deep2:#2e1858;--or:#8b5cf6;--ori:light-dark(#6d3fe0,#b9a3ff);--al:light-dark(#f3f0fb,#120e1c)}
+.sys{--deep:#0b0a10;--deep2:#221d33;--or:#c084fc;--ori:light-dark(#8e3fd0,#d8b4fe);--al:light-dark(#f5f3f7,#100f15)}
+nav{background:#07060b;border-bottom-color:#8b5cf633}
+nav .brand{gap:10px}nav .brand img{width:30px;height:30px;border-radius:6px}
+.wm{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.16em;background:linear-gradient(180deg,#ffffff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wf{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:#cfc3f5}
+nav .brand .wm{font-size:16px}nav .brand .wf{font-size:17px;margin-left:-4px}
+h1 em,h2 em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.hero{background:radial-gradient(60% 70% at 12% 18%,#2b1656 0%,transparent 62%),radial-gradient(70% 80% at 100% 100%,#1a1030 0%,transparent 60%),#07060b}
+.hero .kick{color:#b9a3ff}
+.hero h1 em{color:#d9cffd}
+.lockup{display:flex;align-items:center;gap:clamp(14px,3vw,26px);margin:0 0 26px}
+.lockup img{width:clamp(84px,14vw,132px);height:auto;border-radius:14px;flex:none}
+.lockup .wm{display:block;font-size:clamp(40px,8vw,76px);line-height:1}
+.lockup .wf{display:flex;align-items:center;gap:12px;font-size:clamp(22px,3.4vw,34px);margin-top:6px}
+.lockup .wf::before,.lockup .wf::after{content:'';height:1px;flex:1;max-width:90px;background:#8b5cf6aa}
+.desk.fd{background:linear-gradient(160deg,#2e1858,#140c28)}
+.desk.sd{background:linear-gradient(160deg,#221d33,#0b0a10)}
+.desk{border-color:#8b5cf63d}
+.desk.fd .dl,.desk.fd .go,.fund .banner .dl{color:#b9a3ff}
+.desk.sd .dl,.desk.sd .go,.sys .banner .dl{color:#e2c6ff}
+.trig h4{color:#c9b8ff}
+.btn{background:#8b5cf6;color:#fff}.btn:hover{background:#9d74ff}
+.btn2{border-color:#b9a3ff66}
+.leg .tag{color:#fff}
+.banner{background:radial-gradient(90% 120% at 100% 0%,var(--deep2),var(--deep))}
+.now{background:#0b0a10}
+.now h2{color:#d8b4fe}
+.me b{color:#b9a3ff}
+.fbar i{background:var(--or)!important;opacity:.28!important}.fbar.hot i{opacity:.85!important}.fbar span{color:var(--ink)!important}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><a href="#fundamentals">Fundamentals</a><a href="#research">Research</a><a href="#holdings">Holdings</a><a href="#systematic-desk">Systematic</a><a href="#systematic">Study</a><a href="#coverage">Buy list</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a></div></div></nav>
+<header class="hero" id="top"><div class="w">
+  <p class="kick">Avan's personal research brand · UT Austin economics · December 2026</p>
+  <div class="lockup"><img src="wolf.webp" alt="FLYTE Financials wolf logo"><div><span class="wm">FLYTE</span><span class="wf">Financials</span></div></div>
+  <h1>Two research tracks, one rule: <em>test it before you trust it.</em></h1>
+  <p class="lead">Flyte is where I publish my investing research. One track picks long-term holdings on fundamentals and fact-checks claims against SEC filings. The other runs a systematic program where ideas have to survive a holdout before any money goes in. Both show what failed, not just what worked.</p>
+  <div class="me">
+    <div><b>Who I am</b><p>Avan Jakkireddy, Economics (B.S.) at UT Austin, class of 2029, on the BEOP track toward the McCombs finance minors.</p></div>
+    <div><b>What I'm looking for</b><p>A Summer 2027 internship in investment research, asset management or trading.</p></div>
+    <div><b>What I built</b><p>Equity research checked against SEC filings, a Python backtesting process that tested 1,386 strategy setups, and a published record of my real futures trades.</p></div>
+  </div>
+  <p class="note">A personal research portfolio, not a fund or a firm. No outside money is managed here.</p>
+  <div class="desks">
+    <a class="desk fd" href="#fundamentals">
+      <span class="dl">Track one</span>
+      <b>Flyte Fundamentals</b>
+      <span class="dd">Equity research, valuation and long-term holdings</span>
+      <div class="dk"><div><strong>7</strong>holdings with a written thesis</div><div><strong>7</strong>buy-list names researched</div></div>
+      <span class="go">Read the research →</span>
+    </a>
+    <a class="desk sd" href="#systematic-desk">
+      <span class="dl">Track two</span>
+      <b>Flyte Systematic</b>
+      <span class="dd">Quant strategy research, backtests and paper trading</span>
+      <div class="dk"><div><strong>1,386</strong>configurations backtested</div><div><strong>4</strong>strategies survived; 1 clears all six rules</div></div>
+      <span class="go">See the study →</span>
+    </a>
+  </div>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">Connect on LinkedIn</a><a class="btn2" href="#fundamentals">Start with the research ↓</a></div>
+</div></header>
+<div class="fund">
+<header class="banner" id="fundamentals"><div class="w">
+  <p class="dl">FLYTE Financials · Track one</p>
+  <h2>Flyte Fundamentals</h2>
+  <p>Long-term conviction built on filings, not headlines. Every holding has a thesis, the numbers behind it, the next catalyst and the key risk.</p>
+</div></header>
+<section id="process"><div class="w">
+  <p class="kick">Process</p>
+  <h2>Fundamentals decide what I own</h2>
+  <p class="sub">The same framework sits behind every long-term position and every write-up below.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+<section id="research" class="al"><div class="w">
+  <p class="kick">Case study · December 11, 2026</p>
+  <h2>Goldman Sachs: <em>owning a cyclical at the right price</em></h2>
+  <p class="sub">GS is one of my holdings, so I stress-tested two things the market often says about it, using 17 years of SEC filings: that its revenue holds up in downturns, and that it is the most profitable bank. The answers set how I value it.</p>
+  <div class="case">
+    <div>
+      <h3>Test 1: How does revenue behave in a downturn?</h3>
+      <div class="verdict a"><b>Finding: GS is a cyclical earner.</b> Net revenue fell 52% in FY2008, 26% in 2011 and 20% in 2022. In 2020 it rose 22%, because market volatility drove a trading boom.</div>
+      <p><b>What it means for valuation:</b> net income swung from $21.6B (2021) to $8.5B (2023). A cyclical earner should be priced on mid-cycle earnings, not peak earnings. That is why I only want GS at a below-peer multiple, which is where it trades today (11.8x vs MS 13.3x).</p>
+      <p class="src">Sources: Goldman Sachs Form 10-K net revenues, FY2007–FY2023.</p>
+    </div>
+    <div>
+      <p style="margin:0 0 10px;font-weight:600">GS net revenue, year-over-year change</p>
+      <div class="bars" id="gsbars"></div>
+    </div>
+  </div>
+  <div class="case" style="margin-top:40px">
+    <div>
+      <h3>Test 2: Is it the most profitable bank?</h3>
+      <div class="verdict g"><b>Finding: GS has the highest ROE, not the highest profit.</b> Its Q3 2026 ROE of 18.7% beat MS (17.8%) and JPM (17%). JPMorgan earns more in dollars (about 3x: FY2025 net income $57.0B vs $17.2B) and has the higher net margin (30.5% vs 28.3%).</div>
+      <p><b>What it means for the position:</b> GS earns the best return on equity in the group, and the market still prices it below peers because of the cyclicality in Test 1. I own it for that combination, and I watch the dealmaking cycle as the key risk.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack"><thead><tr><th>Q3 2026</th><th>Net revenue</th><th>Net income</th><th>Net margin*</th><th>ROE</th></tr></thead><tbody id="banks"></tbody></table>
+      <p class="src">*My calculation: net income ÷ net revenue. Sources: Q3 2026 8-K earnings releases for JPM, GS and MS.</p>
+    </div>
+  </div>
+</div></section>
+<section id="holdings"><div class="w">
+  <p class="kick">Holdings</p>
+  <h2>What I own, and the evidence behind it</h2>
+  <p class="sub">Each position pairs a thesis with the numbers behind it, the next catalyst and the key risk. Position sizes are private. Market data as of the December 18, 2026 close; financials from the latest reported quarter.</p>
+  <p class="sub">Most of these are consensus names, held as a core. MAGS overlaps with NVDA and GOOGL, so my real tech exposure is bigger than the list suggests. Where I disagree with the market is on the buy list: see <a href="#variant">my Micron view</a>.</p>
+  <div class="scroll" style="margin-bottom:26px"><table class="stack">
+    <thead><tr><th>Holding</th><th>Trailing P/E</th><th>Peer P/E</th><th>Growth, latest qtr y/y</th><th>Off 52-week high</th><th>Next earnings</th></tr></thead>
+    <tbody id="vtab"></tbody></table>
+    <p class="src">Trailing GAAP P/E. Growth from each company's latest quarterly earnings release (Oct to Nov 2026). Dates marked "est." are not yet confirmed.</p></div>
+  <div class="cov" id="hold"></div>
+  <p class="src">Sources: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA Q3 FY27 release</a> · <a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet Q3 2026 release</a> · <a href="https://investingnews.com/robinhood-reports-third-quarter-2026-results/">Robinhood Q3 2026 release (GlobeNewswire)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm">Uber Q3 2026 8-K</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">NVIDIA CEO transition (Nov 12, 2026)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0000886982/000088698226000529/a3q26gsearningsresults.htm">Goldman Sachs Q3 2026 8-K</a></p>
+</div></section>
+<section id="coverage" class="al"><div class="w">
+  <p class="kick">Pipeline · data as of the December 18, 2026 close</p>
+  <h2>What I'm looking to add, <em>and what would make me buy</em></h2>
+  <p class="sub">Seven names on my buy list, each researched from the latest earnings release. Every card has the thesis, the numbers behind it, the bull and bear case, the next catalyst and the trigger that would get me in. Not a recommendation.</p>
+  <div class="scroll" style="margin-bottom:28px"><table class="stack">
+    <thead><tr><th>Name</th><th>Price</th><th>Trailing P/E</th><th>Peer P/E</th><th>Off 52-wk high</th><th>Latest qtr</th><th>Next report</th></tr></thead>
+    <tbody id="btab"></tbody></table>
+    <p class="src">Prices and trailing GAAP P/E from Robinhood market data (Dec 18, 2026 close). "Latest qtr" is year-over-year growth from each company's most recent earnings release. Dates marked "est." are not yet confirmed by the company.</p></div>
+  <h3 id="variant" style="font-size:clamp(22px,2.6vw,28px)">My variant view: Micron is priced for a peak that is partly pre-sold</h3>
+  <p>One name where I think the market is wrong, and what would tell me I'm the one who's wrong.</p>
+  <div class="vv">
+    <div><h4>What the market believes</h4><p>Memory is a boom-and-bust business, 87% gross margins are the top of the cycle, and earnings will fall hard when new supply arrives. That is why the stock sits about 35% below its June high at 7.3x trailing earnings, even after record results and higher guidance.</p></div>
+    <div class="mine"><h4>What I believe</h4><p>The market is right that this is a cycle, and wrong about how much of 2027 is exposed to it. Micron says its 2027 HBM supply is sold out with prices and volumes set, so that layer of earnings behaves more like a contract than a bet on spot prices. I value cyclicals on mid-cycle earnings, as I do Goldman, and the pre-sold HBM raises the mid-cycle number. A multiple built for past memory cycles undervalues that.</p></div>
+    <div><h4>What would prove me wrong</h4><p>2028 HBM contracts signed at lower prices or volumes, competitors adding capacity faster than demand, or the risks Micron itself flagged in December (export licensing and weak consumer markets) cutting deeper into its outlook.</p></div>
+    <div><h4>How I'd act on it</h4><p>A small starter sized as a cyclical, not a compounder. I'd add only if margins hold near 87% next quarter and 2028 HBM contracts start to be signed. The full card is below.</p></div>
+  </div>
+  <div class="bl" id="buys"></div>
+  <div class="cov" style="margin-top:28px"><div><b>Also followed through earnings</b><p style="margin:0 0 10px;font-size:14px;color:var(--mut)">Banks, software and energy</p><div class="chips"><span>JPM</span><span>MS</span><span>ORCL</span><span>NOW</span><span>XLE</span><span>CVX</span></div></div></div>
+</div></section>
+</div>
+<div class="sys">
+<header class="banner" id="systematic-desk"><div class="w">
+  <p class="dl">FLYTE Financials · Track two</p>
+  <h2>Flyte Systematic</h2>
+  <p>Rules-based strategy research. Ideas are built on 2008–2022 data, judged once on the 2023+ holdout, and charged costs on every trade. Most get killed on paper.</p>
+</div></header>
+<section id="systematic" class="al"><div class="w grid2">
+  <div>
+    <p class="kick">Systematic research · December 2026</p>
+    <h2>1,386 configurations tested. <em>Four survived.</em></h2>
+    <p>Most backtests look great because nobody tried to break them. Over eleven days and 70 research batches, every idea was built on 2008–2022 data (2016–2022 for intraday), then judged once on 2023 onward. Costs were charged on every trade. The bar every idea was judged against:</p>
+    <ul class="rules" id="rules"></ul>
+  </div>
+  <div>
+    <h3 style="margin-top:8px">How the 66 idea families sorted out</h3>
+    <p class="src" style="margin:0 0 14px">Each family is one idea tested across its variants and markets.</p>
+    <div class="funnel" id="funnel"></div>
+    <p class="src">"Real but doesn't fit" means an effect that looked genuine but needed more than $4,000 of risk or only worked in one period.</p>
+  </div>
+</div>
+<div class="w">
+  <h3 style="margin-top:48px">The four strategies that survived</h3>
+  <p>Four separate strategies, each built and tested on its own and sized to one micro contract or a $4,000 sleeve. Finding even one real edge is hard: out of 66 idea families, these are the four that held up. <b>Only one, bond month-end, clears all six rules.</b> The other three each miss one, and each card says which. Each card also shows its data range: 2008–2026 for the three daily strategies, and 2016–2026 for overnight drift, whose intraday data starts in 2016. The stats on the cards cover October 2016 to November 2026, the window all four share.</p>
+  <div class="legs" id="legs"></div>
+  <h3 style="margin-top:48px">What didn't work, and that's the point</h3>
+  <p>Killing ideas on paper is cheaper than killing them in an account.</p>
+  <div class="dead" id="dead"></div>
+  <h3 style="margin-top:48px">Five things the data said</h3>
+  <div class="steps" id="lessons" style="margin-top:14px"></div>
+</div></section>
+<section class="now"><div class="w">
+  <h2>Now: proving it on paper first</h2>
+  <p class="sub">Nine simulated $4,000 accounts started forward-testing the four strategies in early December 2026, so there are only about two weeks of results so far. They are updated from fresh market data each trading day. No real money goes into these strategies until paper trading confirms the backtest.</p>
+  <div class="readout" style="margin-bottom:0">
+    <div><div class="big">9</div><div class="lab">paper accounts running</div></div>
+    <div><div class="big">70</div><div class="lab">research batches logged</div></div>
+    <div><div class="big">0</div><div class="lab">systematic shorts that passed (about 30 tried)</div></div>
+  </div>
+</div></section>
+<section id="live"><div class="w">
+  <p class="kick">Live trading · real money</p>
+  <h2>Six months of real trades. <em>Small, and shown as it is.</em></h2>
+  <p class="sub">I traded futures in a real-money account from June 11 to November 30, 2026, before the systematic program existed. These figures come from Robinhood's realized profit and loss report for that futures account.</p>
+  <div class="lv" id="lv"></div>
+  <div class="case">
+    <div>
+      <h3>The honest read</h3>
+      <p>My average win and average loss were about the same size, so the result rests on winning slightly more than half the time. That works out to $5.92 a trade. Two days carried it: the two best days added more than the whole net gain, and without them the account would be down.</p>
+      <p>Forty-two trades is far too few to call this an edge. That is exactly what the systematic program is for: test an idea with costs and a holdout before it gets money.</p>
+    </div>
+    <div>
+      <h3>Not shown</h3>
+      <p>I've also traded crude oil and gold futures, including short positions. I'm leaving those trades out because I can't export a verified record of them, and I'd rather show less than show numbers I can't back up.</p>
+      <p class="src">Source: Robinhood realized P&amp;L report, futures, June 11 to November 30, 2026. Average loss is my calculation from the report's profit factor, win rate and average win.</p>
+    </div>
+  </div>
+</div></section>
+<section id="questions" class="al"><div class="w">
+  <p class="kick">Interview prep</p>
+  <h2>Questions I'd expect from a PM, <em>answered here first</em></h2>
+  <div class="qa" id="qa"></div>
+</div></section>
+<section id="backtests"><div class="w">
+  <p class="kick">Earlier systematic backtests</p>
+  <h2>Two more ideas tested, and why I dropped them</h2>
+  <p class="sub">I publish null results too. A backtest that kills an idea before money goes in is a good outcome.</p>
+  <div class="case">
+    <div>
+      <h3>Hot IPO "lower highs" short pattern</h3>
+      <p>After a hot IPO runs up, do three lower swing highs predict a drop? 14 IPOs from 2019 to 2025, mechanical rules. December 14, 2026.</p>
+      <ul>
+        <li>Only <b>6 setups</b> qualified (BYND, CRWD, SNOW, AFRM, RIVN, RDDT): suggestive, not significant.</li>
+        <li>3 of 6 were stopped out on day one because the stop sat 0.2–1.8% above entry.</li>
+        <li>With VIX at 19 or higher the 10-day short averaged <b>+7.0%</b>; with VIX at 15 or lower, <b>−11.8%</b>.</li>
+      </ul>
+      <div class="verdict a"><b>Weak edge at best.</b> Worth tracking only in high-volatility regimes, and never with a 2x inverse ETF held past 5 days, where decay cost about 2.6 points over 10 days.</div>
+    </div>
+    <div>
+      <p style="margin:0 0 10px;font-weight:600">Average short return by holding period (n=6)</p>
+      <div class="bars" id="ipobars"></div>
+      <p class="src">Daily bars, regular hours, unadjusted. Rules: run-up at least 1.5x the offer price, 3 consecutive lower fractal highs with rising lows, stop at the last lower high.</p>
+    </div>
+  </div>
+  <div class="case" style="margin-top:40px">
+    <div>
+      <h3>Crude oil: two rule sets over 40 years</h3>
+      <p>A harness with no look-ahead, next-bar fills, commissions and slippage; in-sample 1986–2014, out-of-sample 2015–2026.</p>
+      <div class="verdict"><b>No tradable edge.</b> The break-of-structure pullback rule lost money in all 27 parameter sets in-sample. The Donchian 20/10 breakout ranged from −$4.2k to +$16.2k depending on fill assumptions, with profits concentrated in the 2008 and 2020 crashes.</div>
+    </div>
+    <div>
+      <p style="margin:0 0 10px;font-weight:600">What I learned</p>
+      <ul>
+        <li><b>Fill assumptions can flip the sign</b> of a result. Always test pessimistic fills.</li>
+        <li><b>Close-only data hides intraday stops.</b> Later work moved to full OHLC futures data.</li>
+        <li><b>Drawdown decides sizing.</b> Every variant had a $5k–$12k drawdown on one micro contract.</li>
+      </ul>
+      <p class="src">WTI spot daily closes 1986–2026 (EIA). 1 micro contract = $100 per point; $2.50 round-trip commission.</p>
+    </div>
+  </div>
+</div></section>
+<section id="method" class="al"><div class="w">
+  <p class="kick">Tools and method</p>
+  <h2>Built in Python, checked against source data</h2>
+  <div class="steps" id="tools"></div>
+</div></section>
+</div>
+<footer><div class="w">
+  <p><b style="color:var(--ink)">Contact.</b> Avan, economics at UT Austin. <a href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">LinkedIn</a></p>
+  <p><b style="color:var(--ink)">Data.</b> Systematic research: Robinhood daily bars, Alpaca 5-minute bars and Databento crude futures data. Backtests ran on ETF price data (S&amp;P 500, Russell 2000, gold and 7–10 year Treasury ETFs). The equity and gold legs are scaled to the size of one micro futures contract (MES, M2K, 1OZ), which is how they would be traded live; about $3 per futures round trip and $0.03 per share in costs. Study period to 2022, holdout 2023 on. Strategy figures are monthly, with drawdown on month-end equity, so dips inside a month can be deeper.</p>
+  <p>All strategy results are hypothetical backtests and forward paper trading. The live trading record is a separate real-money futures account, not these strategies. Past performance does not guarantee future results. Educational research only, not investment advice.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bar=(l,v,max,c)=>`<div class="bar"><span>${l}</span><div class="t"><div class="f" style="left:${v<0?50+v/max*50:50}%;width:${Math.abs(v)/max*50}%;background:${c}"></div></div><span class="v">${v>0?'+':''}${v}%</span></div>`;
+const usd0=v=>(v<0?'−$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const cell=r=>`<tr>${r.map((c,i)=>`<td${i==0?' style="font-weight:600"':''}>${c}</td>`).join('')}</tr>`;
+
+
+$('steps').innerHTML=[
+ ["1. Thesis","High-conviction ideas in secular growth themes: AI infrastructure, digital platforms and capital markets."],
+ ["2. Fundamental check","Compare each name with close peers on valuation, growth and margins; write down the next catalyst and the key risk."],
+ ["3. Entry","Buy with limit orders at levels set in advance from valuation, not on impulse."],
+ ["4. Position management","Long-term holds. Add on pullbacks while the thesis holds; trim into strength to fund new ideas."],
+ ["5. Exit discipline","Sell when the thesis breaks, not on price noise."]
+].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+
+$('gsbars').innerHTML=[["FY2008 (GFC)",-52],["2011 (euro crisis)",-26],["2020 (COVID)",22],["2022 (bear market)",-20],["2023",-2]].map(g=>bar(g[0],g[1],60,g[1]<0?'var(--dn)':'var(--up)')).join('');
+$('banks').innerHTML=[["JPM","$50.17B","$15.31B","30.5%","17%"],["GS","$18.68B","$5.29B","28.3%","18.7%"],["MS","$20.34B","$4.91B","24.1%","17.8%"]].map(cell).join('');
+
+$('vtab').innerHTML=[["NVDA","15.2x","AVGO 42.0x, AMD 111.5x","Revenue +103%","−42%","Feb 24 (est.)"],["GOOGL","14.7x","MSFT 23.6x, META 24.3x","Revenue +25%","−31%","Feb 3 (est.)"],["HOOD","33.8x","IBKR 31.1x, SCHW 15.8x","Revenue +12%","−42%","Feb 9 (est.)"],["UBER","35.5x","DASH 71.2x","Bookings +20%","−32%","Feb 3 (est.)"],["GS","11.8x","MS 13.3x, JPM 12.8x","Net income +29%","−29%","Jan 19"]].map(cell).join('');
+
+const hold=[
+ {t:"NVDA",k:"AI compute",my:"The clear leader in AI compute, with demand still compounding, bought well off its October highs.",d:["Q3 FY27 revenue $115.8B, +103% y/y; data center $107.6B, +110% (Nov 17, 2026)","Gross margin 74.8%; Q4 guide $130B ± 3%","15.2x trailing P/E vs AVGO 42.0x and AMD 111.5x"],c:"Q4 FY27 report, Feb 24, 2027 (est.)",r:"Leadership: Jensen Huang resigned as CEO on Nov 12, 2026. CFO Colette Kress is interim CEO while the board searches for a permanent successor. Chip export rules are a second risk."},
+ {t:"GOOGL",k:"AI and search",my:"An AI leader across models, cloud and distribution, priced at a discount to mega-cap peers after its pullback.",d:["Q3 2026 revenue $127.6B, +25% y/y; Google Cloud $30.7B, +103%","Gemini app at 1 billion users","14.7x trailing P/E vs MSFT 23.6x and META 24.3x"],c:"Q4 report, Feb 3, 2027 (est.)",r:"Capex of $51.4B in Q3 alone, more than double a year earlier, turned free cash flow negative for the quarter."},
+ {t:"HOOD",k:"Retail brokerage",my:"A sticky, fast-growing customer base with a diversified revenue engine and crypto upside.",d:["Q3 2026 revenue $1.42B, +12% y/y: net interest $415M, options $399M, event contracts $173M, other $142M, equities $121M, crypto $120M","Gold subscribers 5.2M, +34%; platform assets $396B, +19%","Net deposits $15.7B in the quarter, a 17% annualized growth rate"],c:"Q4 report, Feb 9, 2027 (est.); trust-bank charter application filed Dec 2026",r:"Crypto revenue fell 55% y/y in Q3, so results move with the crypto cycle."},
+ {t:"UBER",k:"Mobility and delivery",my:"The default mobility and delivery platform in major cities, with usage, bookings and cash flow all growing at scale.",d:["Q3 2026 gross bookings $59.8B, +20% y/y; trips 4.06B, +16%","Monthly active platform consumers 215M, +14%","Free cash flow $2.5B in the quarter, +14%; adj. EBITDA +31%"],c:"Q4 report, Feb 3, 2027 (est.); Q4 bookings guided +18–22%",r:"Autonomous-vehicle competition over the long term."},
+ {t:"GS",k:"Investment banking",my:"A best-in-class trading and advisory franchise at a below-peer multiple. Owned with eyes open: the fact-check above is why I value it as cyclical.",d:["Q3 2026 EPS $17.01 vs $13.05 consensus; revenue +23% y/y","Net income $5.29B, +29% y/y; ROE 18.7%","11.8x P/E and 2.16x book vs MS 13.3x / 2.45x; 2.2% dividend yield"],c:"Q4 report, Jan 19, 2027 (confirmed)",r:"Earnings are cyclical and track dealmaking and trading activity."},
+ {t:"MAGS",k:"Mega-cap tech basket",my:"Core growth allocation to the seven largest US technology companies.",d:["Captures the same AI-capex cycle as NVDA and GOOGL in one position"],c:"Mega-cap Q4 reports, late January to February 2027",r:"Overlaps with my direct NVDA and GOOGL holdings."},
+ {t:"VOO",k:"S&P 500 core",my:"Low-cost core allocation, built by averaging into drawdowns.",d:["The benchmark every active position has to beat"],c:"Macro: Fed path, inflation and GDP data",r:"Broad-market drawdowns, the beta I deliberately accept."}
+];
+$('hold').innerHTML=hold.map(h=>`<div><b style="font-size:20px">${h.t} <span style="color:var(--mut);font-weight:500;font-size:14px">${h.k}</span></b><p style="margin:0 0 10px;font-size:15px"><b>Thesis:</b> ${h.my}</p><p style="margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)">Evidence</p><ul style="margin:0 0 10px;padding-left:18px;font-size:14px">${h.d.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:0 0 6px;font-size:14px"><b style="color:var(--up)">Catalyst:</b> ${h.c}</p><p style="margin:0;font-size:14px;color:var(--mut)"><b style="color:var(--dn)">Key risk:</b> ${h.r}</p></div>`).join('');
+
+$('rules').innerHTML=["At least 100 trades, so the result isn't a handful of lucky months.","Profit factor of 1.3 or better <em>after</em> commissions and slippage.","Holds up on the 2023+ holdout it was never tuned on.","Beats thousands of random entries in the same market.","Worst drawdown fits a $4,000 account on one micro contract.","A luck bar: a deflated Sharpe test that asks whether it is just the best of everything tried."].map((r,i)=>`<li><b>${i+1}</b><span>${r}</span></li>`).join('');
+
+const fun=[['Families tested',66,''],['Positive in both periods',19,''],['Pass, or miss one rule',9,''],['Survived as standalone strategies',4,'hot']];
+const outs=[['Killed: failed out of sample, lost to costs, or matched random',38],["Real but doesn't fit $4k, or one period only",9]];
+$('funnel').innerHTML=fun.map(([l,n,c])=>`<div class="frow"><div class="fbar ${c}"><i style="width:${n/66*100}%;${n/66>.45?'':'opacity:.9'}"></i><span style="${n/66>.45?'color:var(--bg)':''}">${l}</span></div><div class="n">${n}</div></div>`).join('')+outs.map(([l,n])=>`<div class="frow"><div class="fbar"><i style="width:${n/66*100}%;background:var(--dn);opacity:.3"></i><span>${l}</span></div><div class="n">${n}</div></div>`).join('');
+
+const legs=[
+ {n:'S&P 500 overnight drift',v:'Tested on S&P 500 ETF data, sized as 1 MES micro contract',d:'Hold from the afternoon close into the next morning, only when the market is in a calm uptrend. The edge lives overnight: holding the same days during the session loses.',mo:291,sh:'1.44',dd:3369,yg:'10/11',pf:'1.34 / 1.27',t:'Misses rule 2: holdout PF 1.27',r:'Research Jan 2016–Dec 2022, holdout Jan 2023–Nov 2026. It starts in 2016 because the 5-minute bars it needs only go back that far.',w:'A known effect, not my discovery. Academic work such as Lou, Polk and Skouras (2019) finds much of the market’s return arrives overnight; one explanation is that different investors dominate the open and the close.',c:'Its holdout profit factor (1.27) slipped just under my 1.3 bar, so I treat it as promising, not proven.'},
+ {n:'Month-end pension rebalancing',v:'Tested on Russell 2000 ETF data, sized as 1 M2K micro contract',d:"In the last days of the month, trade against the month's stock-vs-bond gap, the side big funds must rebalance toward.",mo:62,sh:'0.63',dd:1836,yg:'9/11',pf:'1.72 / 1.44',t:'Misses one rule',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'Funds that hold fixed stock and bond weights must rebalance, and the timing is predictable. Harvey, Mazzoleni and Melone (2025) document the effect.',c:'Also well known, and the weakest Sharpe of the four (0.63): about $62 a month on one micro contract.'},
+ {n:'Bond month-end',v:'$4k of IEF (7–10y Treasuries)',d:'Treasuries into month-end, when index rebalancing adds demand. The cleanest edge in the study and the only one that clears all six rules, including the luck bar.',mo:7,sh:'0.94',dd:116,yg:'10/11',pf:'2.08 / 2.24',t:'Clears all six rules',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'Bond index funds rebalance at month-end, and New York Fed researchers link that rebalancing to turn-of-month Treasury trading.',c:'About $7 a month on $4,000, roughly 2% a year. It earns its place by passing the luck test with a reason behind it, not by its size.'},
+ {n:'Gold year-end window',v:'Tested on gold ETF data, sized as 1 1OZ micro contract',d:'Gold over the last days of December into early January. Small and once a year, but up in 10 of 11 recent years.',mo:7,sh:'0.79',dd:0,yg:'10/11',pf:'n/a (1 trade a year)',t:'Misses rule 1: about 10 trades',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'I don’t have a convincing explanation, which is a reason to trust it less.',c:'About 10 trades in total. A hypothesis to keep watching, not a strategy to size up.'}];
+$('legs').innerHTML=legs.map(x=>`<div class="leg"><span class="tag">${x.t}</span><h3>${x.n}</h3><div class="src" style="margin:0">${x.v}</div><div class="src" style="margin:0"><b>Data:</b> ${x.r} Card stats: Oct 2016–Nov 2026.</div><p style="margin:0;font-size:15px">${x.d}</p><dl><dt>Avg per month</dt><dd>${usd0(x.mo)}</dd><dt>Profit factor, study / holdout</dt><dd>${x.pf}</dd><dt>Max drawdown</dt><dd>${x.dd?usd0(x.dd):'none on a month-end basis'}</dd><dt>Years up</dt><dd>${x.yg}</dd><dt>Sharpe (monthly)</dt><dd>${x.sh}</dd></dl><p class="wy"><b>Why it might exist:</b> ${x.w}</p><p class="wy"><b>The catch:</b> ${x.c}</p></div>`).join('');
+
+$('dead').innerHTML=[
+ ['Support and resistance zones','Trading drawn S/R levels did no better than random levels.'],
+ ['Order-flow signals','Delta divergence and absorption: no better than random once tested properly.'],
+ ['Stocks-in-play opening range','11,146 stock-days tested: thin, lumpy and below the bar after costs.'],
+ ['Systematic shorts','About 30 short variants across 6 markets. None passed; the best collapsed after 2022.'],
+ ['Retail stat-arb (NQ vs ES and bonds)','Zero mean reversion at retail speed; costs win.'],
+ ['Crude and gold trend, breakouts and seasonality','Dead across trend pullbacks, Donchian, opening range, EIA reports and term structure.'],
+ ['Crypto trend and weekend effects','BTC and ETH: below the bar or eaten by costs.'],
+ ['Multi-timeframe confluence setups','Structure + moving averages + volume nodes: best settings flipped between periods.']
+].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+$('lessons').innerHTML=[
+ ['The index edge is overnight','Holding S&P futures from 4 PM to 10 AM made money; holding the same days during the session lost.'],
+ ['Filters are risk control, not alpha','The trend-and-volatility filter cut drawdown from $11.8k to $2.9k. It added little extra return.'],
+ ['Flows beat patterns','Month-end bond and pension flows were the most robust family. Chart patterns were the weakest.'],
+ ['More rules, more overfitting','Stacked confluence looked brilliant on small samples and fell apart on new data.'],
+ ['Most ideas die','Of 66 idea families, 38 were killed by the holdout, by costs or by losing to random entries.']
+].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+
+
+$('tools').innerHTML=[
+ ["Python backtesting","Event-driven tests with no look-ahead, next-bar fills, commissions and slippage, holdout splits and random-entry benchmarks."],
+ ["Overfitting controls","Deflated Sharpe, minimum trade counts and one-shot holdout judging, so the best of 1,386 tries isn't mistaken for skill."],
+ ["Valuation and peer comps","Trailing multiples, growth and margins against close peers, built from company filings."],
+ ["Daily macro note","A daily bullish, bearish or neutral call from rates, the 2s10s curve, VIX and breadth, with the levels that would flip it."]
+].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+
+
+const buys=[
+ {t:"MSFT",n:"Microsoft",th:"AI and cloud",px:"$452.15",pe:"23.6x",off:"−19%",y:"0.8%",
+  thesis:"The AI build-out is turning into contracted revenue. Its backlog grew 73%, faster than revenue or Azure, which tells me the demand is signed, not hoped for.",
+  ev:["FY27 Q1 (Oct 28, 2026): revenue $92.3B, +19% y/y; operating income $45.9B, +21%; diluted EPS $4.92","Azure +48%; Microsoft Cloud $63.9B, +30%","Commercial backlog (RPO) $677B, +73% y/y"],
+  bull:["Backlog of $677B gives years of visibility","Azure still growing near 50% at scale","19% off the November high at 23.6x, in line with AMZN (21.4x)"],
+  bear:["Cash spent on property and equipment was $39.4B in the quarter, double a year earlier, and management guided capex higher next quarter","Some third-party data-center capacity arrived late, which can cap Azure growth","Free cash flow shrinks if capex outruns cloud revenue"],
+  cat:"FY27 Q2 report, Jan 27, 2027 (est.)",
+  trig:"Start a position after the Jan 27 report if Azure growth holds at 40% or better and the capex guide doesn't grow faster than cloud revenue.",
+  src:[["Microsoft FY27 Q1 release","https://microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"],["call coverage for capex guidance","https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx"]]},
+ {t:"META",n:"Meta Platforms",th:"AI and big tech",px:"$712.46",pe:"24.3x",off:"−9%",y:"0.3%",
+  thesis:"The best ad machine in the world is getting better: more ads shown and a higher price on each one. AI is lifting ad pricing, which is the part of the business that pays for the capex.",
+  ev:["Q3 2026 (Oct 21, 2026): revenue $64.6B, +26% y/y","Ad impressions +10%, average price per ad +14%","3.64 billion daily active people across its apps, +3%"],
+  bull:["Q4 revenue guided to $73–76B","EPS of $7.40 in Q3 excluding a one-time $9.89B legal charge","Reality Labs losses guided to narrow to about $15B in 2027"],
+  bear:["2026 capex of $135–145B, with more aggressive investment planned for 2027","Reported operating margin fell to 20% (from 40%) because of the legal charge","Reality Labs still lost $4.1B in Q3"],
+  cat:"Q4 report, Jan 27, 2027 (est.); new non-voting Class C shares paid as a one-for-one stock dividend, effective Jan 19, 2027",
+  trig:"Buy after the Q4 report if revenue lands inside or above the $73–76B guide. I'd rather let the Class C distribution settle than buy right before it.",
+  src:[["Meta Q3 2026 release","https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"]]},
+ {t:"MU",n:"Micron Technology",th:"AI memory",px:"$806.37",pe:"7.3x",off:"−36%",y:"0.1%",
+  thesis:"AI servers need high-bandwidth memory (HBM), and Micron has already sold all of its 2027 supply. The same lesson from my Goldman work applies, though: 7x earnings is not cheap if those earnings are a cyclical peak.",
+  ev:["FY27 Q1 (Dec 17, 2026): revenue $63.6B, +366% y/y; adjusted gross margin 87.0%","Non-GAAP EPS a record $39.93, up 737% y/y","Next quarter guided to $68.0B ± $1.5B and EPS of $43.50 ± $1.00"],
+  bull:["2027 HBM supply sold out at set prices and volumes","Next quarter guided to another record: $68.0B revenue at about 87% gross margin","7.3x trailing P/E, 36% below the June high"],
+  bear:["Memory is the most cyclical part of semiconductors, and 87% margins look like a peak","Capex is ramping: about $24B in the first half of the fiscal year, with the second half expected higher. Industry-wide supply additions are what end memory upcycles","The stock is 36% below its June high despite record results, so the market already doubts the cycle"],
+  cat:"FY27 Q2 report, late March 2027 (est.)",
+  trig:"Small starter only. Add if gross margin holds near 87% next quarter and 2028 HBM contracts start to get signed. Size it as a cyclical, not a compounder.",
+  src:[["Micron FQ1 2027 prepared remarks","https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"]]},
+ {t:"COST",n:"Costco",th:"Quality consumer",px:"$1,041.02",pe:"47.5x",off:"−7%",y:"0.5%",
+  thesis:"A membership business that happens to sell groceries. Fees are almost pure profit and members renew at 92%, so earnings are some of the most predictable in retail.",
+  ev:["Q1 FY27 (Dec 10, 2026): net sales $74.4B, +12.7% y/y","US comparable sales +8.3% excluding gas and currency","Renewal rate 92.4% (US and Canada); 84.6M paid members, +4.0%; digital sales +19.6%"],
+  bull:["Membership fees $1.41B, +6.2%, with a 92% renewal rate","Traffic and digital growth, not just inflation","Has paid special dividends before ($30 a share)"],
+  bear:["47.5x trailing earnings, above WMT (46.6x) and far above BJ (18.4x)","Q1 EPS of $5.66 included $0.73 of one-time items (tax benefits of $0.47 and tariff refunds of $0.26), so the underlying figure was about $4.93","At this multiple, a small slowdown in comps can mean a big drop"],
+  cat:"Q2 FY27 report, early March 2027 (est.); monthly sales reports",
+  trig:"Great business, full price. Buy on a pullback toward about $880, roughly 40x trailing earnings, or on a membership-fee increase.",
+  src:[["Costco Q1 FY27 release (GlobeNewswire)","https://www.globenewswire.com/news-release/2026/12/10/3419636/0/en/index.html"],["renewal rate and members, from the earnings call","https://stockanalysis.com/news/costco-q1-fy2027-earnings/"]]},
+ {t:"NFLX",n:"Netflix",th:"Quality consumer",px:"$61.53",pe:"17.8x",off:"−44%",y:"None",
+  thesis:"The most profitable streamer, now priced below the companies it beat. Margins keep expanding while the stock sits 44% below its April high, which looks like a sentiment problem, not a business problem.",
+  ev:["Q3 2026 (Oct 20, 2026): revenue $12.9B, +12% y/y","Operating margin 34.6%, up from 28.2%; diluted EPS $0.87 vs $0.59","2026 revenue guide $51.1B, +13%"],
+  bull:["17.8x P/E vs DIS 22.9x and SPOT 35.8x","Margin expansion with no dividend drag on cash","Ad tier is still early, so upside if it works"],
+  bear:["2026 ad revenue outlook cut to about $2.7B from about $3B, because some ad features rolled out slower","Q4 guide steps down: operating margin 26.0% and EPS $0.67","Revenue growth is slowing toward about 11–12%"],
+  cat:"Q4 report and 2027 outlook, Jan 21, 2027 (confirmed)",
+  trig:"Buy after Jan 21 if the 2027 guide holds double-digit revenue growth and the ad outlook stops getting cut.",
+  src:[["Netflix Q3 2026 shareholder letter","https://s22.q4cdn.com/959853165/files/doc_financials/2026/q3/FINAL-Q3-26-Shareholder-Letter.pdf"]]},
+ {t:"PFE",n:"Pfizer",th:"Healthcare",px:"$25.79",pe:"36.9x",off:"−18%",y:"6.7%",
+  thesis:"A value and income play. Ignore the COVID products, and the rest of Pfizer is growing again, while the stock trades under 9x adjusted earnings and pays a 6.7% yield.",
+  ev:["Q3 2026 (Nov 3, 2026): revenue $16.6B, flat; +7% operationally excluding Comirnaty and Paxlovid","Launched and acquired products +32% operationally","2026 guide raised to $62–64B revenue and $2.95–3.05 adjusted EPS"],
+  bull:["About 8.6x the midpoint of 2026 adjusted EPS guidance","Eliquis +25%, Padcev +55%, Lorbrena +43% in Q3","Guidance raised, not cut"],
+  bear:["Patent cliff: about $1.1B of 2026 revenue lost to generics and biosimilars","Paxlovid −63% and Comirnaty −29% in Q3","GAAP P/E of 36.9x shows how much adjusted earnings exclude; obesity program still unproven"],
+  cat:"Q4 report and 2027 guidance, Feb 2, 2027 (confirmed); ex-dividend Jan 22, 2027",
+  trig:"Buy after Feb 2 if 2027 guidance keeps revenue at or above about $60B and the dividend stays covered by adjusted earnings.",
+  src:[["Pfizer Q3 2026 release (via BioSpace)","https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"]]},
+ {t:"XLV",n:"Health Care Select Sector SPDR",th:"Healthcare",px:"$178.04",pe:"26.3x",off:"−7%",y:"1.5%",
+  thesis:"A defensive sleeve for a tech-heavy portfolio. Healthcare earnings don't depend on the AI-capex cycle that drives most of my holdings.",
+  ev:["S&P 500 healthcare stocks, weighted by market cap (63 holdings)","Largest positions include Eli Lilly, J&J, AbbVie, Merck and UnitedHealth; Lilly was about 14% as of Feb 2026","26.3x P/E vs VHT 34.7x; 1.46% 30-day SEC yield"],
+  bull:["Diversifies away from NVDA, GOOGL and MAGS exposure","Cheaper than the broader healthcare ETF (VHT)","Pays a steady dividend"],
+  bear:["Heavy weight in a few names, Lilly above all","Drug-pricing policy risk hits the whole sector at once","Lags the S&P 500 in strong bull markets"],
+  cat:"Sector earnings in late January and February 2027; drug-pricing policy news",
+  trig:"Buy in monthly installments, and add extra if it falls 10% from its high (about $173).",
+  src:[["StockAnalysis, XLV holdings (Feb 2026)","https://stockanalysis.com/etf/xlv/holdings/"]]}
+];
+$('btab').innerHTML=[["MSFT","$452.15","23.6x","GOOGL 14.7x, AMZN 21.4x","−19%","Revenue +19%","Jan 27 (est.)"],["META","$712.46","24.3x","GOOGL 14.7x","−9%","Revenue +26%","Jan 27 (est.)"],["MU","$806.37","7.3x","SNDK 5.9x","−36%","Revenue +366%","Late Mar (est.)"],["COST","$1,041.02","47.5x","WMT 46.6x, BJ 18.4x","−7%","Sales +12.7%","Early Mar (est.)"],["NFLX","$61.53","17.8x","DIS 22.9x, SPOT 35.8x","−44%","Revenue +12%","Jan 21"],["PFE","$25.79","36.9x","BMY 12.2x","−18%","Revenue flat","Feb 2"],["XLV","$178.04","26.3x","VHT 34.7x","−7%","n/a (ETF)","n/a"]].map(cell).join('');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+$('buys').innerHTML=buys.map(b=>`<article class="bc"><div class="bh"><b>${b.t}</b><span>${b.n}</span><span class="th">${b.th}</span></div>
+<div class="kp"><div><strong>${b.px}</strong><small>Price</small></div><div><strong>${b.pe}</strong><small>Trailing P/E</small></div><div><strong>${b.off}</strong><small>From 52-week high</small></div><div><strong>${b.y}</strong><small>Dividend yield</small></div></div>
+<p class="thesis"><b>Thesis:</b> ${b.thesis}</p><h4>Evidence</h4><ul>${li(b.ev)}</ul>
+<div class="bb"><div class="bull"><h4>Bull case</h4><ul>${li(b.bull)}</ul></div><div class="bear"><h4>Bear case</h4><ul>${li(b.bear)}</ul></div></div>
+<h4>Next catalyst</h4><p style="margin:0;font-size:15px">${b.cat}</p>
+<div class="trig"><h4>What would make me buy</h4><p>${b.trig}</p></div>
+<p class="src">Source: ${b.src.map(([l,u])=>`<a href="${u}">${l}</a>`).join(' · ')}; prices and P/E: market data, Dec 18, 2026 close.</p></article>`).join('');
+
+$('lv').innerHTML=[
+ ["+$248.75","realized P&amp;L"],
+ ["42","closed trades"],
+ ["54.8%","profitable trades (23 of 42)"],
+ ["1.33","profit factor"],
+ ["$43.58","average win"],
+ ["about $40","average loss (my calculation)"]
+].map(([a,b])=>`<div><strong>${a}</strong><small>${b}</small></div>`).join('');
+
+$('qa').innerHTML=[
+ ["Why does the overnight edge exist, and who is on the other side?","It's a known effect, not my discovery: academic work such as Lou, Polk and Skouras (2019) finds that much of the market's return arrives overnight. One explanation is that different groups of investors dominate the open and the close. My contribution is narrower: a cost-charged version sized for one micro contract, with a calm-uptrend filter. The filter is risk control, not alpha. It cut the worst drawdown from $11.8k to $2.9k."],
+ ["You tried 1,386 configurations. Why isn't bond month-end just the luckiest one?","I can't rule it out completely, but three things point the other way. It passed a deflated Sharpe test, which raises the bar for every extra idea tried. It did better on the 2023+ holdout it was never tuned on than in the study period (profit factor 2.24 vs 2.08). And there is a plausible flow behind it: bond index funds rebalance at month-end, which New York Fed researchers link to turn-of-month Treasury trading. Forward paper trading is the next test."],
+ ["These edges are tiny. Why should anyone care about $7 a month?","In dollars, nobody should yet. Bond month-end makes roughly 2% a year on a $4,000 sleeve, with a worst month-end drawdown of $116. What I'd point to is the process: 4 of 66 idea families survived, and this page shows why the main failures failed. Sizing up comes after paper trading confirms the edge, not before."],
+ ["Your holdings are NVDA, GOOGL, MAGS and VOO. Where do you disagree with the market?","Mostly I don't, and that's deliberate: the core is meant to own big, durable trends cheaply. MAGS also overlaps with NVDA and GOOGL, so my tech exposure is bigger than it looks. My one real variant view is on <a href=\"#variant\">Micron</a>."],
+ ["What did trading real money teach you?","That a decent win rate can hide a fragile result. My live futures record made $248.75 over 42 trades, and two days carried all of it. My systematic ideas are judged against 100 trades and random entries, a bar my own live trading would have missed."]
+].map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

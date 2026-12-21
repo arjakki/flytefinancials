@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flyte Financials | Avan</title>
-<meta name="description" content="Flyte Financials: independent investment research by Avan Jakkireddy. Fundamental equity research and holdout-tested systematic strategies. Not a fund, firm or registered adviser.">
-<meta property="og:title" content="Flyte Financials | Avan">
+<title>Flyte Financials | Avaneesh Jakkireddy</title>
+<meta name="description" content="Flyte Financials: independent investment research by Avaneesh Jakkireddy. Fundamental equity research and holdout-tested systematic strategies. Not a fund, firm or registered adviser.">
+<meta property="og:title" content="Flyte Financials | Avaneesh Jakkireddy">
 <meta property="og:image" content="thumb.png">
 <meta name="theme-color" content="#07060b">
 <link rel="icon" href="wolf.webp" type="image/webp">
@@ -286,9 +286,78 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
 .disc h4{font-family:Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--ink);margin:0 0 10px}
 .disc p{margin:0 0 8px;max-width:110ch}.disc b{color:var(--ink)}.disc .cr{margin-top:12px}
 .note a{color:inherit}
+
+[hidden]{display:none!important}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8b5cf6,#22d3ee);z-index:1000;pointer-events:none}
+#totop{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid #8b5cf666;background:#07060bee;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+#totop.on{opacity:1;pointer-events:auto}
+nav .dd.act .nh{border-color:#ffffff33!important;background:#ffffff12!important}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.tb2{display:flex;gap:8px;flex-wrap:wrap}
+.seg,.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px;max-width:100%}
+.seg::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.seg>*,.tabs>*{flex:0 0 auto}
+.seg button,.tabs button,.xa,.tb select,.nx{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;min-height:40px;transition:background .15s,border-color .15s,color .15s}
+section.al .seg button,section.al .tabs button,section.al .xa,section.al .tb select{background:var(--bg)}
+.seg button.on,.tabs button[aria-selected="true"]{background:var(--or)!important;border-color:var(--or);color:#fff}
+.sys .tabs button[aria-selected="true"]{color:#04222b}
+.tabs button small{font-weight:500;opacity:.75;margin-left:6px;font-size:12px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+#vtab tr,#btab tr{cursor:pointer;transition:background .15s}
+#vtab tr:hover,#btab tr:hover{background:var(--card)}
+#btab tr.sel{background:var(--card);box-shadow:inset 3px 0 0 var(--or)}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start}
+.hc{background:var(--card);border-radius:14px;border:1px solid transparent;transition:border-color .2s;scroll-margin-top:80px}
+.hc[open]{border-color:var(--or)}
+.hc summary{list-style:none;cursor:pointer;padding:18px 20px;-webkit-tap-highlight-color:transparent}
+.hc summary::-webkit-details-marker{display:none}
+.hh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.hh b{font-size:22px;letter-spacing:-.01em}
+.hh .k{color:var(--mut);font-size:14px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pl i{font-style:normal;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pl i.u{color:var(--up)}.pl i.d{color:var(--dn)}
+.ht{margin:10px 0 0;font-size:15.5px;max-width:none}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ori)}
+.more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.hc[open] .more::after{transform:translateY(2px) rotate(-135deg)}
+.more .o,.hc[open] .more .c{display:none}.hc[open] .more .o{display:inline}
+.hb{padding:0 20px 18px;font-size:14.5px;animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}}
+.hb h5{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:600}
+.hb ul{margin:0 0 12px;padding-left:18px}
+.hb li{margin-bottom:3px}
+.hb p{margin:0 0 6px;max-width:none}
+.bc{scroll-margin-top:80px;animation:fd .25s ease}
+.bnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.legs.one{grid-template-columns:minmax(0,760px)}
+.rs{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:2px}
+.rs i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;background:var(--or);color:#04222b}
+.rs i.x{background:transparent;border:1.5px solid var(--dn);color:var(--dn)}
+.cmp{background:var(--card);border-radius:12px;padding:20px;margin-top:24px;animation:fd .25s ease}
+section.al .cmp{background:var(--bg)}
+.cmp h4{margin:18px 0 8px;font-size:14px;color:var(--mut);font-weight:600}
+.cmp h4:first-of-type{margin-top:4px}
+.crw{display:grid;grid-template-columns:10em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.crw .t{height:14px;background:var(--al);border-radius:3px;overflow:hidden}
+.crw .f{height:100%;background:var(--or);border-radius:3px;transition:width .5s ease}
+.crw .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.qa details{background:var(--bg);border-radius:12px;border:1px solid var(--line);transition:border-color .2s}
+.qa details[open]{border-color:var(--or)}
+.qa summary{list-style:none;cursor:pointer;padding:16px 48px 16px 20px;font-weight:600;font-size:17px;position:relative;-webkit-tap-highlight-color:transparent}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:18px;top:11px;font-size:24px;font-weight:400;color:var(--ori);transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{margin:0;padding:0 20px 18px;font-size:15.5px;max-width:none;animation:fd .25s ease}
+.frow{cursor:pointer}
+.fbar .pc{font-style:normal;font-weight:600;margin-left:8px;opacity:0;transition:opacity .2s}
+.frow:hover .pc,.frow.on .pc{opacity:1}
+@media(max-width:700px){.crw{grid-template-columns:7.2em minmax(0,1fr) 4.6em;font-size:13px}.tb{flex-direction:column;align-items:stretch}.tb2 select{flex:1}.hh b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.hb,.bc,.cmp,.qa details p{animation:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="prog"></div><button id="totop" type="button" aria-label="Back to top">↑</button>
 <nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><div class="dd nf"><button class="nh" type="button" aria-expanded="false"><i></i>Fundamentals<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division I</span><a href="#fundamentals">Overview</a><a href="#process">Process</a><a href="#holdings">Holdings</a><a href="#coverage">Buy list</a></div></div><div class="dd ns"><button class="nh" type="button" aria-expanded="false"><i></i>Systematic<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division II</span><a href="#systematic-desk">Overview</a><a href="#systematic">The study</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a><a href="#method">Tools and method</a></div></div></div></div></nav>
 <header class="hero" id="top"><div class="w">
   <p class="kick">Independent investment research · December 2026</p>
@@ -298,7 +367,7 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
   <div class="me">
     <div><b>Coverage</b><p>US large-cap equities and sector ETFs; index, Treasury and gold futures.</p></div>
     <div><b>Methodology</b><p>Fundamentals checked against SEC filings. Systematic ideas built on 2008–2022 data and judged once on a 2023+ holdout, net of costs.</p></div>
-    <div><b>Author</b><p>Avan Jakkireddy, Economics, The University of Texas at Austin.</p></div>
+    <div><b>Author</b><p>Avaneesh Jakkireddy, Freshman, Economics, The University of Texas at Austin.</p></div>
   </div>
   <p class="note">Independent personal research. Not a fund, firm or registered adviser. No outside money is managed. See <a href="#disclosures">Important disclosures</a>.</p>
   <div class="desks">
@@ -336,12 +405,13 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
   <h2>What I own, and the evidence behind it</h2>
   <p class="sub">Each position pairs a thesis with the numbers behind it, the next catalyst and the key risk. Position sizes are private. Market data as of the December 18, 2026 close; financials from the latest reported quarter.</p>
   <p class="sub">Most of these are consensus names, held as a core. MAGS overlaps with NVDA and GOOGL, so my real tech exposure is bigger than the list suggests. Where I disagree with the market is on the buy list: see <a href="#variant">my Micron view</a>.</p>
+  <div class="tb"><div class="seg" id="hseg" role="group" aria-label="Filter holdings"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">AI and tech</button><button type="button" data-f="fin">Financials</button><button type="button" data-f="plat">Platforms</button><button type="button" data-f="idx">Index</button></div><div class="tb2"><select id="hsort" aria-label="Sort holdings"><option value="">Sort: default</option><option value="pe">Cheapest P/E</option><option value="gr">Fastest growth</option><option value="off">Furthest off high</option></select><button type="button" class="xa" id="hxa">Expand all</button></div></div>
   <div class="scroll" style="margin-bottom:26px"><table class="stack">
     <thead><tr><th>Holding</th><th>Trailing P/E</th><th>Peer P/E</th><th>Growth, latest qtr y/y</th><th>Off 52-week high</th><th>Next earnings</th></tr></thead>
     <tbody id="vtab"></tbody></table>
-    <p class="src">Trailing GAAP P/E. Growth from each company's latest quarterly earnings release (Oct to Nov 2026). Dates marked "est." are not yet confirmed.</p></div>
-  <div class="cov" id="hold"></div>
-  <p class="src">Sources: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA Q3 FY27 release</a> · <a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet Q3 2026 release</a> · <a href="https://investingnews.com/robinhood-reports-third-quarter-2026-results/">Robinhood Q3 2026 release (GlobeNewswire)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm">Uber Q3 2026 8-K</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">NVIDIA CEO transition (Nov 12, 2026)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0000886982/000088698226000529/a3q26gsearningsresults.htm">Goldman Sachs Q3 2026 8-K</a></p>
+    <p class="src">Trailing GAAP P/E. Growth from each company's latest quarterly earnings release (Oct to Nov 2026). Dates marked "est." are not yet confirmed. Tap a row to open its research.</p></div>
+  <div class="hl" id="hold"></div>
+  <p class="src">Sources: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA Q3 FY27 release</a> · <a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet Q3 2026 release</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000164/q32026robinhoodexhibit991.htm">Robinhood Q3 2026 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm">Uber Q3 2026 8-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">NVIDIA CEO transition 8-K (Nov 12, 2026)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0000886982/000088698226000529/a3q26gsearningsresults.htm">Goldman Sachs Q3 2026 8-K</a></p>
 </div></section>
 <section id="coverage" class="al"><div class="w">
   <p class="kick">Pipeline · data as of the December 18, 2026 close</p>
@@ -350,16 +420,17 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
   <div class="scroll" style="margin-bottom:28px"><table class="stack">
     <thead><tr><th>Name</th><th>Price</th><th>Trailing P/E</th><th>Peer P/E</th><th>Off 52-wk high</th><th>Latest qtr</th><th>Next report</th></tr></thead>
     <tbody id="btab"></tbody></table>
-    <p class="src">Prices and trailing GAAP P/E from Robinhood market data (Dec 18, 2026 close). "Latest qtr" is year-over-year growth from each company's most recent earnings release. Dates marked "est." are not yet confirmed by the company.</p></div>
+    <p class="src">Prices and trailing GAAP P/E from Robinhood market data (Dec 18, 2026 close). "Latest qtr" is year-over-year growth from each company's most recent earnings release. Dates marked "est." are not yet confirmed by the company. Tap a row to open its full research card.</p></div>
   <h3 id="variant" style="font-size:clamp(22px,2.6vw,28px)">My variant view: Micron is priced for a peak that is partly pre-sold</h3>
   <p>One name where I think the market is wrong, and what would tell me I'm the one who's wrong.</p>
   <div class="vv">
     <div><h4>What the market believes</h4><p>Memory is a boom-and-bust business, 87% gross margins are the top of the cycle, and earnings will fall hard when new supply arrives. That is why the stock sits about 35% below its June high at 7.3x trailing earnings, even after record results and higher guidance.</p></div>
     <div class="mine"><h4>What I believe</h4><p>The market is right that this is a cycle, and wrong about how much of 2027 is exposed to it. Micron says its 2027 HBM supply is sold out with prices and volumes set, so that layer of earnings behaves more like a contract than a bet on spot prices. I value cyclicals on mid-cycle earnings, and the pre-sold HBM raises the mid-cycle number. A multiple built for past memory cycles undervalues that.</p></div>
     <div><h4>What would prove me wrong</h4><p>2028 HBM contracts signed at lower prices or volumes, competitors adding capacity faster than demand, or the risks Micron itself flagged in December (export licensing and weak consumer markets) cutting deeper into its outlook.</p></div>
-    <div><h4>How I'd act on it</h4><p>A small starter sized as a cyclical, not a compounder. I'd add only if margins hold near 87% next quarter and 2028 HBM contracts start to be signed. The full card is below.</p></div>
+    <div><h4>How I'd act on it</h4><p>A small starter sized as a cyclical, not a compounder. I'd add only if margins hold near 87% next quarter and 2028 HBM contracts start to be signed. <a href="#bsw" data-pick="MU">Open the full Micron card ↓</a></p></div>
   </div>
-  <div class="bl" id="buys"></div>
+  <div class="tabs" id="bsw" role="tablist" aria-label="Buy-list research" style="scroll-margin-top:80px"></div>
+  <div class="bl" id="buys" style="margin-top:12px"></div>
   <div class="cov" style="margin-top:28px"><div><b>Also followed through earnings</b><p style="margin:0 0 10px;font-size:14px;color:var(--mut)">Banks, software and energy</p><div class="chips"><span>JPM</span><span>MS</span><span>ORCL</span><span>NOW</span><span>XLE</span><span>CVX</span></div></div></div>
 </div></section>
 <div class="divend"><div class="w"><span>End of Flyte Fundamentals</span><a href="#systematic-desk">Next division: Flyte Systematic ↓</a></div></div>
@@ -387,7 +458,9 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
 <div class="w">
   <h3 style="margin-top:48px">The four strategies that survived</h3>
   <p>Four separate strategies, each built and tested on its own and sized to one micro contract or a $4,000 sleeve. Finding even one real edge is hard: out of 66 idea families, these are the four that held up. <b>Only one, bond month-end, clears all six rules.</b> The other three each miss one, and each card says which. Each card also shows its data range: 2008–2026 for the three daily strategies, and 2016–2026 for overnight drift, whose intraday data starts in 2016. The stats on the cards cover October 2016 to November 2026, the window all four share.</p>
-  <div class="legs" id="legs"></div>
+  <div class="tabs" id="lsw" role="tablist" aria-label="Strategies" style="margin-top:22px"></div>
+  <div class="legs" id="legs" style="margin-top:14px"></div>
+  <div class="cmp" id="lcmp" hidden></div>
   <h3 style="margin-top:48px">What didn't work, and that's the point</h3>
   <p>Killing ideas on paper is cheaper than killing them in an account.</p>
   <div class="dead" id="dead"></div>
@@ -471,7 +544,7 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
 </div></section>
 </div>
 <footer><div class="w">
-  <p><b style="color:var(--ink)">Author.</b> Avan Jakkireddy, Economics, The University of Texas at Austin · <a href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">LinkedIn</a></p>
+  <p><b style="color:var(--ink)">Author.</b> Avaneesh Jakkireddy, Freshman, Economics, The University of Texas at Austin · <a href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">LinkedIn</a></p>
   <p><b style="color:var(--ink)">Data.</b> Systematic research: Robinhood daily bars, Alpaca 5-minute bars and Databento crude futures data. Backtests ran on ETF price data (S&amp;P 500, Russell 2000, gold and 7–10 year Treasury ETFs). The equity and gold legs are scaled to the size of one micro futures contract (MES, M2K, 1OZ), which is how they would be traded live; about $3 per futures round trip and $0.03 per share in costs. Study period to 2022, holdout 2023 on. Strategy figures are monthly, with drawdown on month-end equity, so dips inside a month can be deeper.</p>
   <p>All strategy results are hypothetical backtests and forward paper trading. The live trading record is a separate real-money futures account, not these strategies. Past performance does not guarantee future results. Educational research only, not investment advice.</p>
   <div id="disclosures" class="disc">
@@ -483,7 +556,7 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
   <p><b>Position disclosure.</b> The author holds positions in the securities listed under Holdings and may buy or sell any security discussed on this site, including buy-list names, at any time and without notice.</p>
   <p><b>Performance.</b> Backtested and paper-traded results are hypothetical, were prepared with the benefit of hindsight and do not reflect actual trading. Past performance, real or hypothetical, does not guarantee future results. All investing involves risk, including loss of principal; futures trading involves substantial risk and leverage.</p>
   <p><b>Data.</b> Figures come from company filings and third-party data believed to be reliable, but accuracy and completeness are not guaranteed, and prices may be delayed or out of date. See dates shown on each section.</p>
-  <p class="cr">© 2026 Flyte Financials · Avan Jakkireddy</p>
+  <p class="cr">© 2026 Flyte Financials · Avaneesh Jakkireddy</p>
   </div>
 </div></footer>
 
@@ -503,7 +576,7 @@ $('steps').innerHTML=[
  ["5. Exit discipline","Sell when the thesis breaks, not on price noise."]
 ].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
 
-$('vtab').innerHTML=[["NVDA","15.2x","AVGO 42.0x, AMD 111.5x","Revenue +103%","−42%","Feb 24 (est.)"],["GOOGL","14.7x","MSFT 23.6x, META 24.3x","Revenue +25%","−31%","Feb 3 (est.)"],["HOOD","33.8x","IBKR 31.1x, SCHW 15.8x","Revenue +12%","−42%","Feb 9 (est.)"],["UBER","35.5x","DASH 71.2x","Bookings +20%","−32%","Feb 3 (est.)"],["GS","11.8x","MS 13.3x, JPM 12.8x","Net income +29%","−29%","Jan 19"]].map(cell).join('');
+$('vtab').innerHTML=[["NVDA","15.2x","AVGO 42.0x, AMD 111.5x","Revenue +103%","−42%","Feb 24 (est.)"],["GOOGL","14.7x","MSFT 23.6x, META 24.3x","Revenue +25%","−31%","Feb 3 (est.)"],["HOOD","33.8x","IBKR 31.1x, SCHW 15.8x","Revenue +12%","−42%","Feb 9 (est.)"],["UBER","35.5x","DASH 71.2x","Bookings +20%","−32%","Feb 3 (est.)"],["GS","11.8x","MS 13.3x, JPM 12.8x","Net income +29%","−29%","Jan 19"]].map(r=>cell(r).replace('<tr>',`<tr data-t="${r[0]}" tabindex="0">`)).join('');
 
 const hold=[
  {t:"NVDA",k:"AI compute",my:"The clear leader in AI compute, with demand still compounding, bought well off its October highs.",d:["Q3 FY27 revenue $115.8B, +103% y/y; data center $107.6B, +110% (Nov 17, 2026)","Gross margin 74.8%; Q4 guide $130B ± 3%","15.2x trailing P/E vs AVGO 42.0x and AMD 111.5x"],c:"Q4 FY27 report, Feb 24, 2027 (est.)",r:"Leadership: Jensen Huang resigned as CEO on Nov 12, 2026. CFO Colette Kress is interim CEO while the board searches for a permanent successor. Chip export rules are a second risk."},
@@ -514,20 +587,38 @@ const hold=[
  {t:"MAGS",k:"Mega-cap tech basket",my:"Core growth allocation to the seven largest US technology companies.",d:["Captures the same AI-capex cycle as NVDA and GOOGL in one position"],c:"Mega-cap Q4 reports, late January to February 2027",r:"Overlaps with my direct NVDA and GOOGL holdings."},
  {t:"VOO",k:"S&P 500 core",my:"Low-cost core allocation, built by averaging into drawdowns.",d:["The benchmark every active position has to beat"],c:"Macro: Fed path, inflation and GDP data",r:"Broad-market drawdowns, the beta I deliberately accept."}
 ];
-$('hold').innerHTML=hold.map(h=>`<div><b style="font-size:20px">${h.t} <span style="color:var(--mut);font-weight:500;font-size:14px">${h.k}</span></b><p style="margin:0 0 10px;font-size:15px"><b>Thesis:</b> ${h.my}</p><p style="margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)">Evidence</p><ul style="margin:0 0 10px;padding-left:18px;font-size:14px">${h.d.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:0 0 6px;font-size:14px"><b style="color:var(--up)">Catalyst:</b> ${h.c}</p><p style="margin:0;font-size:14px;color:var(--mut)"><b style="color:var(--dn)">Key risk:</b> ${h.r}</p></div>`).join('');
+const hx={NVDA:{g:'ai',pe:15.2,gr:103,gl:'revenue',off:-42},GOOGL:{g:'ai',pe:14.7,gr:25,gl:'revenue',off:-31},HOOD:{g:'fin',pe:33.8,gr:12,gl:'revenue',off:-42},UBER:{g:'plat',pe:35.5,gr:20,gl:'bookings',off:-32},GS:{g:'fin',pe:11.8,gr:29,gl:'net income',off:-29},MAGS:{g:'ai'},VOO:{g:'idx'}};
+$('hold').innerHTML=hold.map(h=>{const x=hx[h.t];const pl=x.pe?`<i>${x.pe}x P/E</i><i class="u">+${x.gr}% ${x.gl}</i><i class="d">${String(x.off).replace('-','−')}% from high</i>`:`<i>ETF</i>`;return `<details class="hc" data-t="${h.t}"><summary><div class="hh"><b>${h.t}</b><span class="k">${h.k}</span></div><div class="pl">${pl}</div><p class="ht"><b>Thesis:</b> ${h.my}</p><span class="more"><span class="c">Evidence, catalyst and risk</span><span class="o">Hide details</span></span></summary><div class="hb"><h5>Evidence</h5><ul>${h.d.map(v=>`<li>${v}</li>`).join('')}</ul><p><b style="color:var(--up)">Catalyst:</b> ${h.c}</p><p style="color:var(--mut)"><b style="color:var(--dn)">Key risk:</b> ${h.r}</p></div></details>`}).join('');
+{const H=$('hold'),V=$('vtab'),st={f:'all',s:''};
+const apply=()=>{const o=hold.map(h=>h.t);if(st.s)o.sort((a,b)=>{const va=hx[a][st.s],vb=hx[b][st.s];if(va==null)return 1;if(vb==null)return -1;return st.s=='gr'?vb-va:va-vb});o.forEach(t=>{const c=H.querySelector(`[data-t="${t}"]`);c.hidden=!(st.f=='all'||hx[t].g==st.f);H.appendChild(c);const r=V.querySelector(`[data-t="${t}"]`);if(r){r.hidden=c.hidden;V.appendChild(r)}})};
+$('hseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;$('hseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));apply()});
+$('hsort').addEventListener('change',e=>{st.s=e.target.value;apply()});
+$('hxa').addEventListener('click',e=>{const open=e.target.textContent=='Expand all';H.querySelectorAll('.hc').forEach(d=>d.open=open);e.target.textContent=open?'Collapse all':'Expand all'});
+const go=r=>{const c=H.querySelector(`[data-t="${r.dataset.t}"]`);c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})};
+V.addEventListener('click',e=>{const r=e.target.closest('tr[data-t]');if(r)go(r)});
+V.addEventListener('keydown',e=>{const r=e.target.closest('tr[data-t]');if(r&&e.key=='Enter')go(r)});}
 
 $('rules').innerHTML=["At least 100 trades, so the result isn't a handful of lucky months.","Profit factor of 1.3 or better <em>after</em> commissions and slippage.","Holds up on the 2023+ holdout it was never tuned on.","Beats thousands of random entries in the same market.","Worst drawdown fits a $4,000 account on one micro contract.","A luck bar: a deflated Sharpe test that asks whether it is just the best of everything tried."].map((r,i)=>`<li><b>${i+1}</b><span>${r}</span></li>`).join('');
 
 const fun=[['Families tested',66,''],['Positive in both periods',19,''],['Pass, or miss one rule',9,''],['Survived as standalone strategies',4,'hot']];
 const outs=[['Killed: failed out of sample, lost to costs, or matched random',38],["Real but doesn't fit $4k, or one period only",9]];
-$('funnel').innerHTML=fun.map(([l,n,c])=>`<div class="frow"><div class="fbar ${c}"><i style="width:${n/66*100}%;${n/66>.45?'':'opacity:.9'}"></i><span style="${n/66>.45?'color:var(--bg)':''}">${l}</span></div><div class="n">${n}</div></div>`).join('')+outs.map(([l,n])=>`<div class="frow"><div class="fbar"><i style="width:${n/66*100}%;background:var(--dn);opacity:.3"></i><span>${l}</span></div><div class="n">${n}</div></div>`).join('');
+$('funnel').innerHTML=fun.map(([l,n,c])=>`<div class="frow"><div class="fbar ${c}"><i style="width:${n/66*100}%;${n/66>.45?'':'opacity:.9'}"></i><span style="${n/66>.45?'color:var(--bg)':''}">${l}<em class="pc">${Math.round(n/66*100)}% of 66</em></span></div><div class="n">${n}</div></div>`).join('')+outs.map(([l,n])=>`<div class="frow"><div class="fbar"><i style="width:${n/66*100}%;background:var(--dn);opacity:.3"></i><span>${l}<em class="pc">${Math.round(n/66*100)}% of 66</em></span></div><div class="n">${n}</div></div>`).join('');
+$('funnel').addEventListener('click',e=>{const r=e.target.closest('.frow');if(r)r.classList.toggle('on')});
 
 const legs=[
  {n:'S&P 500 overnight drift',v:'Tested on S&P 500 ETF data, sized as 1 MES micro contract',d:'Hold from the afternoon close into the next morning, only when the market is in a calm uptrend. The edge lives overnight: holding the same days during the session loses.',mo:291,sh:'1.44',dd:3369,yg:'10/11',pf:'1.34 / 1.27',t:'Misses rule 2: holdout PF 1.27',r:'Research Jan 2016–Dec 2022, holdout Jan 2023–Nov 2026. It starts in 2016 because the 5-minute bars it needs only go back that far.',w:'A known effect, not my discovery. Academic work such as Lou, Polk and Skouras (2019) finds much of the market’s return arrives overnight; one explanation is that different investors dominate the open and the close.',c:'Its holdout profit factor (1.27) slipped just under my 1.3 bar, so I treat it as promising, not proven.'},
  {n:'Month-end pension rebalancing',v:'Tested on Russell 2000 ETF data, sized as 1 M2K micro contract',d:"In the last days of the month, trade against the month's stock-vs-bond gap, the side big funds must rebalance toward.",mo:62,sh:'0.63',dd:1836,yg:'9/11',pf:'1.72 / 1.44',t:'Misses one rule',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'Funds that hold fixed stock and bond weights must rebalance, and the timing is predictable. Harvey, Mazzoleni and Melone (2025) document the effect.',c:'Also well known, and the weakest Sharpe of the four (0.63): about $62 a month on one micro contract.'},
  {n:'Bond month-end',v:'$4k of IEF (7–10y Treasuries)',d:'Treasuries into month-end, when index rebalancing adds demand. The cleanest edge in the study and the only one that clears all six rules, including the luck bar.',mo:7,sh:'0.94',dd:116,yg:'10/11',pf:'2.08 / 2.24',t:'Clears all six rules',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'Bond index funds rebalance at month-end, and New York Fed researchers link that rebalancing to turn-of-month Treasury trading.',c:'About $7 a month on $4,000, roughly 2% a year. It earns its place by passing the luck test with a reason behind it, not by its size.'},
  {n:'Gold year-end window',v:'Tested on gold ETF data, sized as 1 1OZ micro contract',d:'Gold over the last days of December into early January. Small and once a year, but up in 10 of 11 recent years.',mo:7,sh:'0.79',dd:0,yg:'10/11',pf:'n/a (1 trade a year)',t:'Misses rule 1: about 10 trades',r:'Research 2008–2022 (daily bars), holdout Jan 2023–Nov 2026.',w:'I don’t have a convincing explanation, which is a reason to trust it less.',c:'About 10 trades in total. A hypothesis to keep watching, not a strategy to size up.'}];
-$('legs').innerHTML=legs.map(x=>`<div class="leg"><span class="tag">${x.t}</span><h3>${x.n}</h3><div class="src" style="margin:0">${x.v}</div><div class="src" style="margin:0"><b>Data:</b> ${x.r} Card stats: Oct 2016–Nov 2026.</div><p style="margin:0;font-size:15px">${x.d}</p><dl><dt>Avg per month</dt><dd>${usd0(x.mo)}</dd><dt>Profit factor, study / holdout</dt><dd>${x.pf}</dd><dt>Max drawdown</dt><dd>${x.dd?usd0(x.dd):'none on a month-end basis'}</dd><dt>Years up</dt><dd>${x.yg}</dd><dt>Sharpe (monthly)</dt><dd>${x.sh}</dd></dl><p class="wy"><b>Why it might exist:</b> ${x.w}</p><p class="wy"><b>The catch:</b> ${x.c}</p></div>`).join('');
+const ru=[[1,0,1,1,1,1],null,[1,1,1,1,1,1],[0,1,1,1,1,1]];
+const sn=['Overnight drift','Pension rebalancing','Bond month-end','Gold year-end'];
+$('legs').innerHTML=legs.map((x,j)=>`<div class="leg" data-i="${j}"><span class="tag">${x.t}</span>${ru[j]?`<div class="rs" aria-label="Rules cleared">${ru[j].map((k,n)=>`<i class="${k?'':'x'}" title="Rule ${n+1}${k?' cleared':' missed'}">${n+1}</i>`).join('')}<span>${ru[j].filter(Boolean).length} of 6 rules</span></div>`:`<div class="rs"><span>5 of 6 rules</span></div>`}<h3>${x.n}</h3><div class="src" style="margin:0">${x.v}</div><div class="src" style="margin:0"><b>Data:</b> ${x.r} Card stats: Oct 2016–Nov 2026.</div><p style="margin:0;font-size:15px">${x.d}</p><dl><dt>Avg per month</dt><dd>${usd0(x.mo)}</dd><dt>Profit factor, study / holdout</dt><dd>${x.pf}</dd><dt>Max drawdown</dt><dd>${x.dd?usd0(x.dd):'none on a month-end basis'}</dd><dt>Years up</dt><dd>${x.yg}</dd><dt>Sharpe (monthly)</dt><dd>${x.sh}</dd></dl><p class="wy"><b>Why it might exist:</b> ${x.w}</p><p class="wy"><b>The catch:</b> ${x.c}</p></div>`).join('');
+{const L=$('legs'),C=$('lcmp'),W=$('lsw');
+const rows=[['Avg per month',legs.map(x=>x.mo),v=>usd0(v),1],['Sharpe (monthly)',legs.map(x=>+x.sh),v=>v.toFixed(2),1],['Holdout profit factor',[1.27,1.44,2.24,null],v=>v==null?'n/a':v.toFixed(2),1],['Max drawdown, month-end',legs.map(x=>x.dd),v=>v?usd0(v):'none',0],['Years up (of 11)',legs.map(x=>+x.yg.split('/')[0]),v=>v+'/11',1]];
+C.innerHTML=`<p class="src" style="margin:0 0 6px">Four separate strategies shown side by side, not combined. Sizing differs (one micro futures contract vs a $4,000 ETF sleeve), so dollar figures are not like for like. Stats: Oct 2016–Nov 2026.</p>`+rows.map(([h,vals,f])=>{const m=Math.max(...vals.filter(v=>v!=null));return `<h4>${h}</h4>`+vals.map((v,j)=>`<div class="crw"><span>${sn[j]}</span><div class="t"><div class="f" style="width:${v==null?0:Math.max(v/m*100,v?2:0)}%"></div></div><span class="v">${f(v)}</span></div>`).join('')}).join('');
+const tabs=['All four',...sn,'Compare'];
+W.innerHTML=tabs.map((t,k)=>`<button type="button" role="tab" aria-selected="${k==0}" data-k="${k}">${t}</button>`).join('');
+W.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;W.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x==b));C.hidden=k!=5;L.hidden=k==5;L.classList.toggle('one',k>0&&k<5);L.querySelectorAll('.leg').forEach(d=>d.hidden=k>0&&k<5&&+d.dataset.i!=k-1)});}
 
 $('dead').innerHTML=[
  ['Support and resistance zones','Trading drawn S/R levels did no better than random levels.'],
@@ -615,16 +706,25 @@ const buys=[
   trig:"Buy in monthly installments, and add extra if it falls 10% from its high (about $173).",
   src:[["StockAnalysis, XLV holdings (Feb 2026)","https://stockanalysis.com/etf/xlv/holdings/"]]}
 ];
-$('btab').innerHTML=[["MSFT","$452.15","23.6x","GOOGL 14.7x, AMZN 21.4x","−19%","Revenue +19%","Jan 27 (est.)"],["META","$712.46","24.3x","GOOGL 14.7x","−9%","Revenue +26%","Jan 27 (est.)"],["MU","$806.37","7.3x","SNDK 5.9x","−36%","Revenue +366%","Late Mar (est.)"],["COST","$1,041.02","47.5x","WMT 46.6x, BJ 18.4x","−7%","Sales +12.7%","Early Mar (est.)"],["NFLX","$61.53","17.8x","DIS 22.9x, SPOT 35.8x","−44%","Revenue +12%","Jan 21"],["PFE","$25.79","36.9x","BMY 12.2x","−18%","Revenue flat","Feb 2"],["XLV","$178.04","26.3x","VHT 34.7x","−7%","n/a (ETF)","n/a"]].map(cell).join('');
+$('btab').innerHTML=[["MSFT","$452.15","23.6x","GOOGL 14.7x, AMZN 21.4x","−19%","Revenue +19%","Jan 27 (est.)"],["META","$712.46","24.3x","GOOGL 14.7x","−9%","Revenue +26%","Jan 27 (est.)"],["MU","$806.37","7.3x","SNDK 5.9x","−36%","Revenue +366%","Late Mar (est.)"],["COST","$1,041.02","47.5x","WMT 46.6x, BJ 18.4x","−7%","Sales +12.7%","Early Mar (est.)"],["NFLX","$61.53","17.8x","DIS 22.9x, SPOT 35.8x","−44%","Revenue +12%","Jan 21"],["PFE","$25.79","36.9x","BMY 12.2x","−18%","Revenue flat","Feb 2"],["XLV","$178.04","26.3x","VHT 34.7x","−7%","n/a (ETF)","n/a"]].map(r=>cell(r).replace('<tr>',`<tr data-t="${r[0]}" tabindex="0">`)).join('');
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-$('buys').innerHTML=buys.map(b=>`<article class="bc"><div class="bh"><b>${b.t}</b><span>${b.n}</span><span class="th">${b.th}</span></div>
+$('buys').innerHTML=buys.map((b,j)=>`<article class="bc" data-t="${b.t}"><div class="bh"><b>${b.t}</b><span>${b.n}</span><span class="th">${b.th}</span></div>
 <div class="kp"><div><strong>${b.px}</strong><small>Price</small></div><div><strong>${b.pe}</strong><small>Trailing P/E</small></div><div><strong>${b.off}</strong><small>From 52-week high</small></div><div><strong>${b.y}</strong><small>Dividend yield</small></div></div>
 <p class="thesis"><b>Thesis:</b> ${b.thesis}</p><h4>Evidence</h4><ul>${li(b.ev)}</ul>
 <div class="bb"><div class="bull"><h4>Bull case</h4><ul>${li(b.bull)}</ul></div><div class="bear"><h4>Bear case</h4><ul>${li(b.bear)}</ul></div></div>
 <h4>Next catalyst</h4><p style="margin:0;font-size:15px">${b.cat}</p>
 <div class="trig"><h4>What would make me buy</h4><p>${b.trig}</p></div>
-<p class="src">Source: ${b.src.map(([l,u])=>`<a href="${u}">${l}</a>`).join(' · ')}; prices and P/E: market data, Dec 18, 2026 close.</p></article>`).join('');
+<p class="src">Source: ${b.src.map(([l,u])=>`<a href="${u}">${l}</a>`).join(' · ')}; prices and P/E: market data, Dec 18, 2026 close.</p><div class="bnav">${j?`<button type="button" class="nx" data-go="${buys[j-1].t}">← ${buys[j-1].t}</button>`:'<span></span>'}${j<buys.length-1?`<button type="button" class="nx" data-go="${buys[j+1].t}">Next: ${buys[j+1].t} →</button>`:''}</div></article>`).join('');
 
+{const B=$('buys'),S=$('bsw'),T=$('btab');
+S.innerHTML=buys.map(b=>`<button type="button" role="tab" data-t="${b.t}">${b.t}<small>${b.off}</small></button>`).join('')+`<button type="button" role="tab" data-t="ALL">Show all</button>`;
+const pick=(t,scroll)=>{S.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==t));B.querySelectorAll('.bc').forEach(c=>c.hidden=t!='ALL'&&c.dataset.t!=t);B.querySelectorAll('.bnav').forEach(n=>n.hidden=t=='ALL');T.querySelectorAll('tr').forEach(r=>r.classList.toggle('sel',r.dataset.t==t));const on=S.querySelector('[aria-selected="true"]');if(on)S.scrollTo({left:on.offsetLeft-S.offsetLeft-16,behavior:'smooth'});if(scroll)S.scrollIntoView({behavior:'smooth',block:'start'})};
+pick(buys[0].t);
+S.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)});
+B.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(b.dataset.go,1)});
+T.addEventListener('click',e=>{const r=e.target.closest('tr[data-t]');if(r)pick(r.dataset.t,1)});
+T.addEventListener('keydown',e=>{const r=e.target.closest('tr[data-t]');if(r&&e.key=='Enter')pick(r.dataset.t,1)});
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(a.dataset.pick,1)}));}
 $('lv').innerHTML=[
  ["+$248.75","realized P&amp;L"],
  ["42","closed trades"],
@@ -640,8 +740,8 @@ $('qa').innerHTML=[
  ["These edges are tiny. Why should anyone care about $7 a month?","In dollars, nobody should yet. Bond month-end makes roughly 2% a year on a $4,000 sleeve, with a worst month-end drawdown of $116. What I'd point to is the process: 4 of 66 idea families survived, and this page shows why the main failures failed. Sizing up comes after paper trading confirms the edge, not before."],
  ["Your holdings are NVDA, GOOGL, MAGS and VOO. Where do you disagree with the market?","Mostly I don't, and that's deliberate: the core is meant to own big, durable trends cheaply. MAGS also overlaps with NVDA and GOOGL, so my tech exposure is bigger than it looks. My one real variant view is on <a href=\"#variant\">Micron</a>."],
  ["What did trading real money teach you?","That a decent win rate can hide a fragile result. My live futures record made $248.75 over 42 trades, and two days carried all of it. My systematic ideas are judged against 100 trades and random entries, a bar my own live trading would have missed."]
-].map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join('');
+].map(([q,a],k)=>`<details${k?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
 </script>
-<script>(function(){var dds=document.querySelectorAll('nav .dd');dds.forEach(function(d){var b=d.querySelector('.nh');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open');x.querySelector('.nh').setAttribute('aria-expanded','false')});if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});d.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');b.setAttribute('aria-expanded','false')})})});document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(x){x.classList.remove('open')})})})();</script></body>
+<script>(function(){var dds=document.querySelectorAll('nav .dd');dds.forEach(function(d){var b=d.querySelector('.nh');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open');x.querySelector('.nh').setAttribute('aria-expanded','false')});if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});d.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');b.setAttribute('aria-expanded','false')})})});document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(x){x.classList.remove('open')})})})();</script><script>(function(){var P=document.getElementById('prog'),U=document.getElementById('totop'),F=document.querySelector('.fund'),Y=document.querySelector('.sys'),nf=document.querySelector('nav .nf'),ns=document.querySelector('nav .ns'),t=0;function u(){t=0;var h=document.documentElement,y=h.scrollTop||document.body.scrollTop,m=h.scrollHeight-h.clientHeight;P.style.width=(m>0?y/m*100:0)+'%';U.classList.toggle('on',y>900);var mid=innerHeight*0.35,fr=F.getBoundingClientRect(),sr=Y.getBoundingClientRect();nf.classList.toggle('act',fr.top<mid&&fr.bottom>mid);ns.classList.toggle('act',sr.top<mid&&sr.bottom>mid)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u();U.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})();</script></body>
 </html>

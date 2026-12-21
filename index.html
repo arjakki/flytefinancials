@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyte Financials | Avan</title>
-<meta name="description" content="Flyte Financials: Avan Jakkireddy's personal investing research portfolio. Fundamental stock research plus systematic strategies tested on held-out data. A personal project, not a fund or firm.">
+<meta name="description" content="Flyte Financials: independent investment research by Avan Jakkireddy. Fundamental equity research and holdout-tested systematic strategies. Not a fund, firm or registered adviser.">
 <meta property="og:title" content="Flyte Financials | Avan">
 <meta property="og:image" content="thumb.png">
 <meta name="theme-color" content="#07060b">
@@ -281,21 +281,26 @@ nav .menu a{padding:10px 12px!important;border-radius:9px;font-size:14.5px!impor
 nav .nf .menu a:hover{background:#8b5cf622;color:#fff!important}nav .ns .menu a:hover{background:#22d3ee1a;color:#fff!important}
 nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px 8px;color:#9a91b3}
 @media(max-width:700px){nav .w{flex-wrap:nowrap!important;padding-top:0!important;height:60px!important}nav .links{width:auto!important;margin-left:auto!important}nav .nh{padding:8px 10px;font-size:13.5px;gap:6px}nav .dd{position:static}nav .menu{left:12px;right:12px;top:58px;min-width:0}nav .brand .wf{display:none}}
+
+.disc{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--mut)}
+.disc h4{font-family:Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--ink);margin:0 0 10px}
+.disc p{margin:0 0 8px;max-width:110ch}.disc b{color:var(--ink)}.disc .cr{margin-top:12px}
+.note a{color:inherit}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="w"><a class="brand" href="#top"><img src="wolf.webp" alt=""><span class="wm">FLYTE</span><span class="wf">Financials</span></a><div class="links"><div class="dd nf"><button class="nh" type="button" aria-expanded="false"><i></i>Fundamentals<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division I</span><a href="#fundamentals">Overview</a><a href="#process">Process</a><a href="#research">Goldman Sachs case study</a><a href="#holdings">Holdings</a><a href="#coverage">Buy list</a></div></div><div class="dd ns"><button class="nh" type="button" aria-expanded="false"><i></i>Systematic<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu"><span class="mh">Division II</span><a href="#systematic-desk">Overview</a><a href="#systematic">The study</a><a href="#live">Live record</a><a href="#questions">Q&amp;A</a><a href="#backtests">Backtests</a><a href="#method">Tools and method</a></div></div></div></div></nav>
 <header class="hero" id="top"><div class="w">
-  <p class="kick">Avan's personal research brand · UT Austin economics · December 2026</p>
+  <p class="kick">Independent investment research · December 2026</p>
   <div class="lockup"><img src="wolf.webp" alt="FLYTE Financials wolf logo"><div><span class="wm">FLYTE</span><span class="wf">Financials</span></div></div>
   <h1>Two divisions, one rule: <em>test it before you trust it.</em></h1>
-  <p class="lead">Flyte is where I publish my investing research. One division picks long-term holdings on fundamentals and fact-checks claims against SEC filings. The other runs a systematic program where ideas have to survive a holdout before any money goes in. Both show what failed, not just what worked.</p>
+  <p class="lead">Flyte Financials publishes independent investment research in two divisions. Fundamentals covers long-term equity positions, with every claim checked against SEC filings. Systematic tests rules-based strategies that must survive an untouched holdout, net of costs, before any capital is committed. Failures are published alongside results.</p>
   <div class="me">
-    <div><b>Who I am</b><p>Avan Jakkireddy, Economics (B.S.) at UT Austin, class of 2029, on the BEOP track toward the McCombs finance minors.</p></div>
-    <div><b>What I'm looking for</b><p>A Summer 2027 internship in investment research, asset management or trading.</p></div>
-    <div><b>What I built</b><p>Equity research checked against SEC filings, a Python backtesting process that tested 1,386 strategy setups, and a published record of my real futures trades.</p></div>
+    <div><b>Coverage</b><p>US large-cap equities and sector ETFs; index, Treasury and gold futures.</p></div>
+    <div><b>Methodology</b><p>Fundamentals checked against SEC filings. Systematic ideas built on 2008–2022 data and judged once on a 2023+ holdout, net of costs.</p></div>
+    <div><b>Author</b><p>Avan Jakkireddy, Economics, The University of Texas at Austin.</p></div>
   </div>
-  <p class="note">A personal research portfolio, not a fund or a firm. No outside money is managed here.</p>
+  <p class="note">Independent personal research. Not a fund, firm or registered adviser. No outside money is managed. See <a href="#disclosures">Important disclosures</a>.</p>
   <div class="desks">
     <a class="desk fd" href="#fundamentals">
       <span class="dl">Division I</span>
@@ -312,7 +317,7 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
       <span class="go">See the study →</span>
     </a>
   </div>
-  <div class="cta"><a class="btn" href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">Connect on LinkedIn</a><a class="btn2" href="#fundamentals">Start with the research ↓</a></div>
+  <div class="cta"><a class="btn" href="#fundamentals">Fundamentals research ↓</a><a class="btn2" href="#systematic-desk">Systematic study ↓</a></div>
 </div></header>
 <div class="fund">
 <header class="banner" id="fundamentals"><div class="w">
@@ -494,9 +499,20 @@ nav .mh{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;tex
 </div></section>
 </div>
 <footer><div class="w">
-  <p><b style="color:var(--ink)">Contact.</b> Avan, economics at UT Austin. <a href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">LinkedIn</a></p>
+  <p><b style="color:var(--ink)">Author.</b> Avan Jakkireddy, Economics, The University of Texas at Austin · <a href="https://www.linkedin.com/in/avaneesh-jakkireddy-33176830a">LinkedIn</a></p>
   <p><b style="color:var(--ink)">Data.</b> Systematic research: Robinhood daily bars, Alpaca 5-minute bars and Databento crude futures data. Backtests ran on ETF price data (S&amp;P 500, Russell 2000, gold and 7–10 year Treasury ETFs). The equity and gold legs are scaled to the size of one micro futures contract (MES, M2K, 1OZ), which is how they would be traded live; about $3 per futures round trip and $0.03 per share in costs. Study period to 2022, holdout 2023 on. Strategy figures are monthly, with drawdown on month-end equity, so dips inside a month can be deeper.</p>
   <p>All strategy results are hypothetical backtests and forward paper trading. The live trading record is a separate real-money futures account, not these strategies. Past performance does not guarantee future results. Educational research only, not investment advice.</p>
+  <div id="disclosures" class="disc">
+  <h4>Important disclosures</h4>
+  <p><b>Not investment advice.</b> Everything on this site is for informational and educational purposes only. Nothing here is investment, legal, tax or accounting advice, or a recommendation that any security, strategy or investment is suitable for any particular person. Do your own research and consult a licensed professional before making investment decisions.</p>
+  <p><b>Not a registered entity.</b> Flyte Financials, Flyte Fundamentals and Flyte Systematic are names for one individual's personal research. They are not a fund, investment adviser, broker-dealer or registered firm of any kind, and they do not manage money for others or accept outside capital.</p>
+  <p><b>No offer or solicitation.</b> Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any security or investment product.</p>
+  <p><b>Personal views.</b> All opinions, estimates and price levels are the author's own as of the date shown, can change without notice, and may prove wrong. The author is a student, and this research is not affiliated with or endorsed by The University of Texas at Austin or any employer.</p>
+  <p><b>Position disclosure.</b> The author holds positions in the securities listed under Holdings and may buy or sell any security discussed on this site, including buy-list names, at any time and without notice.</p>
+  <p><b>Performance.</b> Backtested and paper-traded results are hypothetical, were prepared with the benefit of hindsight and do not reflect actual trading. Past performance, real or hypothetical, does not guarantee future results. All investing involves risk, including loss of principal; futures trading involves substantial risk and leverage.</p>
+  <p><b>Data.</b> Figures come from company filings and third-party data believed to be reliable, but accuracy and completeness are not guaranteed, and prices may be delayed or out of date. See dates shown on each section.</p>
+  <p class="cr">© 2026 Flyte Financials · Avan Jakkireddy</p>
+  </div>
 </div></footer>
 
 <script>
